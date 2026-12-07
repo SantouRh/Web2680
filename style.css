@@ -1,0 +1,134 @@
+
+/* =====================================
+   ABOUT US PAGE
+   ===================================== */
+
+.about-container {
+    max-width: 1150px;
+    margin: 60px auto;
+    padding: 0 25px;
+}
+
+.about-section {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    margin-bottom: 70px;
+}
+
+.about-section.reverse {
+    flex-direction: row-reverse;
+}
+
+.about-text {
+    flex: 1;
+}
+
+.about-text h2 {
+    font-size: 30px;
+    color: var(--olive);
+    margin-bottom: 20px;
+}
+
+.about-text p {
+    color: var(--grey);
+    margin-bottom: 15px;
+}
+
+.about-image {
+    flex: 1;
+}
+
+.about-image img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.chef-section {
+    text-align: center;
+    background-color: var(--light-olive);
+    padding: 55px 25px;
+    margin-bottom: 60px;
+}
+
+.chef-section h2 {
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.chef-card {
+    max-width: 350px;
+    margin: 30px auto 0;
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.chef-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+}
+
+.chef-card-content {
+    padding: 20px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 30px 0 60px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 8px;
+    transition: transform 0.3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.03);
+}
+
+.video-section {
+    text-align: center;
+    margin: 60px auto;
+}
+
+.video-section h2 {
+    margin-bottom: 20px;
+}
+
+.video-section iframe {
+    width: 100%;
+    max-width: 800px;
+    height: 450px;
+    border: none;
+    border-radius: 10px;
+}
+
+/* ABOUT PAGE RESPONSIVENESS */
+
+@media (max-width: 700px) {
+    .about-section,
+    .about-section.reverse {
+        flex-direction: column;
+    }
+
+    .about-image img {
+        height: 260px;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .video-section iframe {
+        height: 250px;
+    }
+}
