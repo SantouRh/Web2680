@@ -1,3 +1,4 @@
+
 # LRC Kitchen – Restaurant Website and Online Ordering Platform
 
 ## 1. Project Overview
@@ -50,10 +51,6 @@ The website consists of six main pages:
 
 ## 6. Project Structure
 [TO DO]
-```
-
-*Note: The folder structure can be adjusted to match the actual project.*
-
 ## 7. How to Run the Project
 
 1. Download or clone the project repository.
