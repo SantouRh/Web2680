@@ -60,6 +60,16 @@ The website consists of six main pages:
 5. Navigate through the website using the navigation menu.
 
 Alternatively, use the Live Server extension in Visual Studio Code to run the website locally.
+### Launch Project in Server
+
+- Launch your local server like Wamp or Xamp, put your repository over there and then open your project on 
+your server Localhost port
+- If using python server:
+    * Open your Repository in VS Code 
+    * Go to the Terminal
+    * Run `python -m http.server 8080`
+    * Go to your browser and go to: ` http://localhost:8080/ `
+    * Open your reposity from there
 
 ## 8. Limitations
 
@@ -88,3 +98,16 @@ Potential future enhancements include:
 Developed as part of COMP2680 course.
 
 **Project:** LRC Kitchen – Restaurant Website and Online Ordering Platform
+
+## Project Notes: 
+- Main style css with all the variables are in styles.css
+- Fontawesome icon was include if you want to use some icons, just link ``` <link rel="stylesheet" href="../css/fontawesome_ico/css/all.min.css">```
+- Always make sure to include `style.css` in every page you create so that you can use the variables in your other css
+- Adding Header and Footer:
+    * To add header in your page: add at the top ``` <div data-include="header"></div> ```
+    * To add footer, add: ``` <div data-include="footer"></div> ```
+    **N.B:** You have to include `style.css`, `common.js (defer)`, `fontawesome_ico/css/all.min.css (for footer icons)`
+
+- Launching project:
+    * Go to your VS Code Terminal, run ` python -m http.server 5040 ` (make sure nothing else run on that port)
+    * Open you web browser and so to [Project Link](http://localhost:5040/) 
