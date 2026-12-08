@@ -1,37 +1,63 @@
 body {
-	font-family: sans-serif;
-	padding: 20px;
+    font-family: 'Playfair Display', Georgia, serif;
 }
 
 nav ul {
-	display: flex;
-	justify-content: center;
-	list-style: none;
-	padding: 0;
+    display: flex;
+    justify-content: center;
+    list-style: none;
 	gap: 15px;
 }
 
+#Categories,
+#Diet {
+    list-style: none;
+}
+
+#Categories li, #Diet li {
+    margin-bottom: 15px;
+}
+
+h4 {
+    text-align: center;
+}
+
 .SideBar {
-	display: grid;
-	grid-template-columns: 1fr 5fr;
-	gap: 40px;
-	margin: 20px;
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 40px;
+    margin: 20px;
 }
 
 .Aside {
-	outline: 1px solid black;
+    outline: 1px solid black;
 }
 
 .Aside ul {
-	padding: 20px;
-	margin: 20px;
+    padding: 20px;
+    margin: 20px;
 }
 
-footer {
-	text-align: center;
-	margin: 20px;
+header h1 {
+    text-align: center;
+    font-size: 3rem;
 }
+
 h3 {
-	text-align: center;
-	font-family: sans-serif;
+    text-align: center;
+    font-family: 'Playfair Display', Georgia, serif;
+}
+
+.menuItems {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 40px;
+    align-items: center;
+    margin-bottom: 50px;
+}
+
+.menuImage img {
+    width: 100%;
+    height: auto;
+    display: block;
 }
