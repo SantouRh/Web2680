@@ -1,0 +1,183 @@
+
+/* =====================================
+   LRC KITCHEN - PAYMENT PAGE
+===================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px;
+    background-color: #FEFAE0;
+    color: #2E2A25;
+    font-family: 'Playfair Display', Georgia, serif;
+}
+
+.payment-container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 30px;
+    background-color: #FFFFFF;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(46, 42, 37, 0.10);
+}
+
+.payment-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.payment-icon {
+    font-size: 2rem;
+    color: #D4A373;
+}
+
+.payment-header h1 {
+    font-family: 'Quesha', sans-serif;
+    font-size: 2.8rem;
+    font-weight: normal;
+    margin: 8px 0;
+}
+
+.payment-header p {
+    color: #71665C;
+}
+
+.demo-label {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 7px 15px;
+    background-color: #E9EDC9;
+    color: #52613B;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+
+/* ORDER SUMMARY */
+
+.payment-order {
+    padding: 20px;
+    background-color: #FEFAE0;
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+.payment-order h2,
+.payment-form h2 {
+    font-family: 'Quesha', sans-serif;
+    font-size: 1.8rem;
+    font-weight: normal;
+    margin-top: 0;
+}
+
+.payment-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 10px 0;
+    font-size: 0.9rem;
+}
+
+.payment-line {
+    display: flex;
+    justify-content: space-between;
+    margin: 13px 0;
+}
+
+.payment-total {
+    border-top: 1px solid #D4A373;
+    padding-top: 15px;
+    font-size: 1.1rem;
+}
+
+.order-type {
+    margin-bottom: 0;
+    font-size: 0.9rem;
+}
+
+
+/* PAYMENT FORM */
+
+.demo-notice {
+    padding: 12px;
+    background-color: #F6F4D2;
+    border-left: 4px solid #D4A373;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+.payment-form label {
+    display: block;
+    margin: 18px 0 7px;
+    font-weight: bold;
+}
+
+.payment-form input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #D4A373;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    background-color: #FEFAE0;
+}
+
+.payment-form input:focus {
+    outline: 2px solid #8B5E3C;
+    border-color: #8B5E3C;
+}
+
+.payment-input-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.payment-input-row > div {
+    min-width: 0;
+}
+
+#pay-button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 25px;
+    background-color: #8B5E3C;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#pay-button:hover {
+    background-color: #A44A3F;
+}
+
+#payment-message {
+    text-align: center;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.payment-footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #71665C;
+    font-size: 0.8rem;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    .payment-container {
+        padding: 20px;
+    }
+}

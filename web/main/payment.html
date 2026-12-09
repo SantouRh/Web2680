@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Demo Payment | LRC Kitchen</title>
+
+    <link rel="stylesheet" href="../../assets/css/Payment_Style.css">
+</head>
+
+<body>
+
+    <div class="payment-container">
+
+        <div class="payment-header">
+            <span class="payment-icon">✦</span>
+            <h1>Secure Checkout</h1>
+            <p>Complete your order with LRC Kitchen.</p>
+            <span class="demo-label">DEMO PAYMENT ONLY</span>
+        </div>
+
+
+        <!-- ORDER DETAILS -->
+        <div class="payment-order">
+
+            <h2>Order Summary</h2>
+
+            <div id="payment-items">
+                <p>Waiting for your order...</p>
+            </div>
+
+            <div class="payment-line">
+                <span>Subtotal</span>
+                <span id="payment-subtotal">$0.00</span>
+            </div>
+
+            <div class="payment-line">
+                <span>Tax</span>
+                <span id="payment-tax">$0.00</span>
+            </div>
+
+            <div class="payment-line payment-total">
+                <strong>Total to Pay</strong>
+                <strong id="payment-total">$0.00</strong>
+            </div>
+
+            <p class="order-type">
+                Order type: <strong id="payment-order-type">Not selected</strong>
+            </p>
+
+        </div>
+
+
+        <!-- DEMO PAYMENT FORM -->
+        <div class="payment-form">
+
+            <h2>Payment Information</h2>
+
+            <p class="demo-notice">
+                This is a demonstration payment form.
+                Do not enter real payment information.
+            </p>
+
+            <form id="demo-payment-form">
+
+                <label for="cardholder">Cardholder Name</label>
+                <input
+                    type="text"
+                    id="cardholder"
+                    placeholder="Example: Alex Smith"
+                    required
+                >
+
+                <label for="card-number">Demo Card Number</label>
+                <input
+                    type="text"
+                    id="card-number"
+                    placeholder="1234 5678 9012 3456"
+                    inputmode="numeric"
+                    maxlength="19"
+                    required
+                >
+
+                <div class="payment-input-row">
+
+                    <div>
+                        <label for="expiry">Expiry Date</label>
+                        <input
+                            type="text"
+                            id="expiry"
+                            placeholder="MM/YY"
+                            maxlength="5"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label for="cvv">Demo CVV</label>
+                        <input
+                            type="text"
+                            id="cvv"
+                            placeholder="123"
+                            maxlength="3"
+                            inputmode="numeric"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <button type="submit" id="pay-button">
+                    Pay Now
+                </button>
+
+                <p id="payment-message" aria-live="polite"></p>
+
+            </form>
+
+        </div>
+
+
+        <div class="payment-footer">
+            <p>Thank you for choosing LRC Kitchen!</p>
+            <p>Demo checkout — no real transaction will occur.</p>
+        </div>
+
+    </div>
+
+
+    <script src="../../assets/js/payment.js"></script>
+
+</body>
+</html>

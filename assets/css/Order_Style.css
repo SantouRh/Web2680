@@ -1,0 +1,486 @@
+
+/* =====================================
+   LRC KITCHEN - ORDER ONLINE PAGE
+===================================== */
+
+body {
+    font-family: var(--playfair-font, 'Playfair Display', serif);
+    color: #2E2A25;
+    background-color: #FEFAE0;
+    margin: 0;
+}
+
+/* GENERAL */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+a {
+    text-decoration: none;
+}
+
+button,
+select {
+    font: inherit;
+}
+
+section {
+    scroll-margin-top: 100px;
+}
+
+
+/* =====================================
+   HERO SECTION
+===================================== */
+
+.order-hero {
+    min-height: 420px;
+    background:
+        linear-gradient(rgba(35, 30, 25, 0.55),
+                        rgba(35, 30, 25, 0.55)),
+        url("../../assets/img/restaurant interior.jpg");
+
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 70px 20px;
+    color: #FEFAE0;
+}
+
+.order-hero-content {
+    max-width: 750px;
+}
+
+.order-hero h1 {
+    font-family: var(--quesha-font, 'Quesha', sans-serif);
+    font-size: clamp(3.5rem, 8vw, 5.5rem);
+    margin: 10px 0;
+    font-weight: normal;
+}
+
+.order-hero p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+
+.eyebrow {
+    font-family: var(--quesha-font, 'Quesha', sans-serif);
+    letter-spacing: 3px;
+    font-size: 1rem;
+    color: #A44A3F;
+    font-weight: bold;
+}
+
+.order-hero .eyebrow {
+    color: #F6F4D2;
+}
+
+.order-button {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 14px 32px;
+    background-color: #D4A373;
+    color: #2E2A25;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.order-button:hover {
+    background-color: #FEFAE0;
+    transform: translateY(-3px);
+}
+
+
+/* =====================================
+   GENERAL SECTION HEADINGS
+===================================== */
+
+.order-section,
+.cart-section,
+.payment-section {
+    padding: 65px 7%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-heading h2 {
+    font-family: var(--quesha-font, 'Quesha', sans-serif);
+    font-size: 3rem;
+    font-weight: normal;
+    margin: 8px 0;
+    color: #2E2A25;
+}
+
+.section-heading p {
+    line-height: 1.6;
+}
+
+
+/* =====================================
+   CATEGORY NAVIGATION
+===================================== */
+
+.category-nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 30px 0 55px;
+}
+
+.category-nav a {
+    padding: 11px 25px;
+    border: 1px solid #8B5E3C;
+    border-radius: 25px;
+    color: #8B5E3C;
+    transition: 0.3s;
+}
+
+.category-nav a:hover {
+    background-color: #8B5E3C;
+    color: #FEFAE0;
+}
+
+
+/* =====================================
+   MENU CATEGORIES
+===================================== */
+
+.menu-category {
+    margin-bottom: 65px;
+}
+
+.menu-category h2 {
+    font-family: var(--quesha-font, 'Quesha', sans-serif);
+    font-size: 2.5rem;
+    font-weight: normal;
+    margin-bottom: 5px;
+}
+
+.menu-category > p {
+    color: #71665C;
+    margin-bottom: 25px;
+}
+
+
+/* =====================================
+   PRODUCT GRID
+===================================== */
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.product-card {
+    background-color: #FFFFFF;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(46, 42, 37, 0.09);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 22px rgba(46, 42, 37, 0.15);
+}
+
+.product-card > img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.drink-placeholder {
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    background-color: #E9EDC9;
+}
+
+.product-info {
+    padding: 22px;
+}
+
+.product-info h3 {
+    font-family: var(--quesha-font, 'Quesha', sans-serif);
+    font-size: 1.65rem;
+    margin: 0 0 10px;
+}
+
+.product-info p {
+    color: #71665C;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    min-height: 75px;
+}
+
+.product-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.price {
+    font-weight: bold;
+    font-size: 1.15rem;
+    color: #8B5E3C;
+}
+
+.add-to-cart {
+    background-color: #8B5E3C;
+    color: white;
+    border: none;
+    padding: 11px 15px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.add-to-cart:hover {
+    background-color: #A44A3F;
+}
+
+
+/* =====================================
+   SHOPPING CART
+===================================== */
+
+.cart-section {
+    background-color: #E9EDC9;
+}
+
+.cart-container {
+    max-width: 900px;
+    margin: auto;
+}
+
+#cart-items {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.empty-cart {
+    text-align: center;
+    color: #71665C;
+    padding: 20px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 1px solid #E9EDC9;
+    padding: 15px 0;
+}
+
+.cart-item:last-child {
+    border-bottom: none;
+}
+
+.cart-item h4 {
+    margin: 0 0 5px;
+    font-family: var(--quesha-font, 'Quesha', sans-serif);
+    font-size: 1.3rem;
+}
+
+.cart-item p {
+    margin: 0;
+    color: #71665C;
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.quantity-controls button {
+    width: 30px;
+    height: 30px;
+    border: none;
+    background-color: #CCD5AE;
+    border-radius: 50%;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.remove-item {
+    background: none;
+    border: none;
+    color: #A44A3F;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+
+/* =====================================
+   ORDER SUMMARY
+===================================== */
+
+.cart-summary {
+    background-color: #FFFFFF;
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.cart-summary h3,
+.checkout-options h3 {
+    font-family: var(--quesha-font, 'Quesha', sans-serif);
+    font-size: 1.8rem;
+    margin-top: 0;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 15px 0;
+}
+
+.total-row {
+    border-top: 1px solid #D4A373;
+    padding-top: 18px;
+    font-size: 1.2rem;
+}
+
+
+/* =====================================
+   CHECKOUT OPTIONS
+===================================== */
+
+.checkout-options {
+    max-width: 900px;
+    margin: 30px auto 0;
+    background-color: #FEFAE0;
+    padding: 30px;
+    border-radius: 12px;
+}
+
+.checkout-options label {
+    display: block;
+    margin: 20px 0 8px;
+}
+
+.checkout-options select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #D4A373;
+    border-radius: 8px;
+    background-color: white;
+}
+
+.checkout-button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 15px;
+    background-color: #8B5E3C;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.checkout-button:hover {
+    background-color: #A44A3F;
+}
+
+.checkout-message {
+    text-align: center;
+    color: #A44A3F;
+    margin-top: 15px;
+}
+
+
+/* =====================================
+   PAYMENT IFRAME
+===================================== */
+
+.payment-section {
+    background-color: #FEFAE0;
+}
+
+.payment-section iframe {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    margin: auto;
+    border: 1px solid #D4A373;
+    border-radius: 12px;
+    background-color: white;
+}
+
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 900px) {
+
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .order-section,
+    .cart-section,
+    .payment-section {
+        padding: 50px 5%;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .order-hero {
+        min-height: 350px;
+    }
+
+    .product-card > img {
+        height: 240px;
+    }
+
+    .cart-item {
+        flex-wrap: wrap;
+    }
+
+    .product-bottom {
+        flex-wrap: wrap;
+    }
+
+    .section-heading h2 {
+        font-size: 2.4rem;
+    }
+
+    .category-nav {
+        gap: 8px;
+    }
+
+    .category-nav a {
+        padding: 9px 16px;
+    }
+}

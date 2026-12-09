@@ -1,0 +1,362 @@
+/* =====================================
+   LRC KITCHEN - ABOUT US
+   MODERN CASUAL DESIGN
+   ===================================== */
+
+:root {
+    --about-background: #FEFAE0;
+    --about-cream: #F6F4D2;
+    --about-beige: #E9EDC9;
+    --about-green: #CCD5AE;
+    --about-brown: #8B5E3C;
+    --about-dark: #2E2A25;
+    --about-accent: #D4A373;
+}
+
+
+/* GENERAL */
+
+.about-page {
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--about-background);
+    color: var(--about-dark);
+}
+
+.about-page h1,
+.about-page h2,
+.about-page h3 {
+    font-family: var(--quesha-font);
+    font-weight: normal;
+    line-height: 1.2;
+    color: var(--about-dark);
+}
+
+.about-page p {
+    font-family: var(--playfair-font);
+    line-height: 1.8;
+}
+
+
+/* HERO */
+
+.about-hero {
+    min-height: 480px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 25px;
+    background-color: var(--about-beige);
+}
+
+.about-hero-content {
+    max-width: 750px;
+}
+
+.about-hero h1 {
+    font-size: clamp(3rem, 7vw, 5rem);
+    margin: 15px 0;
+    color: var(--about-dark);
+}
+
+.about-hero p:not(.about-subtitle) {
+    max-width: 600px;
+    margin: 20px auto 30px;
+    font-size: 1.1rem;
+}
+
+.about-subtitle {
+    color: var(--about-brown);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+
+/* BUTTONS */
+
+.about-button {
+    display: inline-block;
+    background-color: var(--about-brown);
+    color: var(--about-background);
+    padding: 13px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-family: var(--playfair-font);
+    transition: all 0.3s ease;
+}
+
+.about-button:hover {
+    background-color: var(--about-dark);
+    transform: translateY(-2px);
+}
+
+
+/* OUR STORY */
+
+.about-story {
+    max-width: 1150px;
+    margin: 90px auto;
+    padding: 0 30px;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.about-story-image img {
+    width: 100%;
+    height: 400px;
+    object-fit: contain;
+    display: block;
+    border-radius: 12px;
+    background-color: var(--about-cream);
+}
+
+.about-story-content h2 {
+    font-size: 2.8rem;
+    margin: 12px 0 20px;
+}
+
+.about-story-content p:not(.about-subtitle) {
+    margin-bottom: 16px;
+}
+
+
+/* OUR PHILOSOPHY */
+
+.about-philosophy {
+    background-color: var(--about-cream);
+    padding: 80px 30px;
+    text-align: center;
+}
+
+.about-philosophy-heading {
+    max-width: 650px;
+    margin: 0 auto 45px;
+}
+
+.about-philosophy-heading h2,
+.about-food-heading h2 {
+    font-size: 3rem;
+    margin: 12px 0;
+}
+
+.about-values {
+    max-width: 1100px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.about-value-card {
+    background-color: #FFFFFF;
+    padding: 35px 25px;
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+    box-shadow: 0 4px 15px rgba(46, 42, 37, 0.06);
+}
+
+.about-value-card:hover {
+    transform: translateY(-6px);
+}
+
+.about-value-card i {
+    font-size: 32px;
+    color: var(--about-brown);
+    margin-bottom: 15px;
+}
+
+.about-value-card h3 {
+    font-size: 1.9rem;
+    margin: 10px 0;
+}
+
+
+/* CHEF SECTION */
+
+.about-chef {
+    max-width: 1100px;
+    margin: 65px auto 0;
+
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    align-items: center;
+    gap: 45px;
+    text-align: left;
+}
+
+.about-chef-image img {
+    width: 100%;
+    height: 320px;
+    object-fit: contain;
+    display: block;
+    background-color: #FFFFFF;
+    border-radius: 12px;
+}
+
+.about-chef-caption h3 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.about-chef-caption p {
+    max-width: 400px;
+}
+
+
+/* FOOD GALLERY */
+
+.about-food {
+    max-width: 1150px;
+    margin: 85px auto;
+    padding: 0 30px;
+    text-align: center;
+}
+
+.about-food-heading {
+    margin-bottom: 40px;
+}
+
+.about-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    align-items: start;
+}
+
+.about-gallery figure {
+    margin: 0;
+    overflow: hidden;
+}
+
+.about-gallery img {
+    width: 100%;
+    height: 230px;
+    object-fit: contain;
+    display: block;
+    border-radius: 10px;
+    background-color: var(--about-cream);
+    transition: transform 0.3s ease;
+}
+
+.about-gallery img:hover {
+    transform: scale(1.03);
+}
+
+.about-gallery figcaption {
+    font-family: var(--quesha-font);
+    font-size: 1.8rem;
+    color: var(--about-brown);
+    margin-top: 15px;
+}
+
+/* Larger featured burger image */
+
+.about-gallery .about-gallery-featured {
+    grid-column: span 2;
+}
+
+.about-gallery .about-gallery-featured img {
+    height: 330px;
+}
+
+
+/* CLOSING SECTION */
+
+.about-closing {
+    text-align: center;
+    padding: 75px 25px;
+    background-color: var(--about-beige);
+}
+
+.about-closing h2 {
+    font-size: 3rem;
+    margin: 15px 0;
+}
+
+.about-closing p:not(.about-subtitle) {
+    max-width: 600px;
+    margin: 0 auto 25px;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    .about-story {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        margin: 55px auto;
+    }
+
+    .about-story-image img {
+        height: 300px;
+    }
+
+    .about-values {
+        grid-template-columns: 1fr;
+    }
+
+    .about-chef {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .about-chef-caption {
+        text-align: center;
+    }
+
+    .about-gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-gallery .about-gallery-featured {
+        grid-column: span 2;
+    }
+
+    .about-gallery .about-gallery-featured img {
+        height: 280px;
+    }
+
+    .about-philosophy,
+    .about-closing {
+        padding: 55px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .about-gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .about-gallery .about-gallery-featured {
+        grid-column: span 1;
+    }
+
+    .about-gallery img,
+    .about-gallery .about-gallery-featured img {
+        height: auto;
+        max-height: 300px;
+    }
+
+    .about-hero {
+        min-height: 380px;
+        padding: 60px 20px;
+    }
+
+    .about-story-content h2,
+    .about-philosophy-heading h2,
+    .about-food-heading h2,
+    .about-closing h2 {
+        font-size: 2.4rem;
+    }
+}
+
