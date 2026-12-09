@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LRC Kitchen – Food made nearby</title>
+<meta name="claude:search" content="Home page for LRC Kitchen, a local restaurant. A centered hero on a grainy olive and peach gradient, three featured dishes with photo slots linking to the menu, a welcome section with a food photo collage, a single scrolling ribbon of Google-style guest reviews and a footer. Cream, olive and bronze palette with Playfair Display serif type.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Quesha';src:local('Quesha');font-display:swap}
+:root{
+  --green-tea:#CCD5AE;--beige:#E9EDC9;--cornsilk:#FEFAE0;--papaya-whip:#FAEDCD;--light-bronze:#D4A373;--vanilla-cust:#D4E09B;--light-yellow:#F6F4D2;--tangerine:#F19C79;--reddish-brown:#A44A3F;--light-brown:#8B5E3C;--color-text:#2E2A25;
+  --bg:var(--cornsilk);--surface:#fff;--soft:var(--beige);--ink:var(--color-text);--muted:#6d6558;--brand:var(--reddish-brown);--link:var(--light-brown);--block:var(--light-brown);--block-ink:var(--cornsilk);--line:var(--papaya-whip);
+  --b1:#dbe6a6;--b2:#FAEDCD;--b3:#f8c7ae;
+  --quesha-font:'Quesha','Playfair Display',serif;--playfair-font:'Playfair Display',Georgia,serif;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1a15;--surface:#27231c;--soft:#2a2d20;--ink:#f3ecd6;--muted:#b3aa95;--brand:#f19c79;--link:#d4a373;--block:#3a2a1b;--block-ink:#fefae0;--line:#383025;--b1:#3b4220;--b2:#4a3d1f;--b3:#5a3426}}
+:root[data-theme="dark"]{--bg:#1d1a15;--surface:#27231c;--soft:#2a2d20;--ink:#f3ecd6;--muted:#b3aa95;--brand:#f19c79;--link:#d4a373;--block:#3a2a1b;--block-ink:#fefae0;--line:#383025;--b1:#3b4220;--b2:#4a3d1f;--b3:#5a3426}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 1.0625rem/1.65 var(--playfair-font)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--tangerine);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1180px,100% - 48px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;gap:.6rem;font:600 1rem var(--playfair-font);padding:.9rem 1.7rem;border-radius:50px;border:2px solid transparent;cursor:pointer;background:var(--light-brown);color:var(--light-yellow);transition:transform .2s,background .2s}
+.btn:hover{background:var(--reddish-brown);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--link);border-color:var(--light-bronze)}.btn.ghost:hover{background:var(--line)}
+h1,h2,h3{font-weight:700;line-height:1.1;margin:0;letter-spacing:-.015em}
+h2{font-size:clamp(2rem,4.4vw,3.2rem)}
+.lead{color:var(--muted);max-width:52ch}
+
+/* header */
+.navbar{height:80px;display:flex;align-items:center;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:2px solid var(--line);position:sticky;top:0;z-index:50}
+.navbar .wrap{display:flex;justify-content:space-between;align-items:center}
+.brand{font:700 1.85rem var(--quesha-font);color:var(--brand)}
+.navbar ul{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:.4rem}
+.nl{padding:.5rem 1rem;position:relative;color:var(--link)}
+.nl::after{content:"";position:absolute;left:50%;bottom:0;width:0;height:3px;background:var(--light-bronze);transform:translateX(-50%);transition:width .3s}
+.nl:hover::after{width:100%}.nl:hover{color:var(--light-bronze)}
+.navbar .btn{margin-left:1rem;padding:.75rem 1.5rem}
+.burger{display:none;background:none;border:0;color:var(--link);cursor:pointer;padding:6px}
+
+/* hero (centered, grainy gradient like the Figma) */
+.hero{position:relative;overflow:hidden;min-height:580px;display:grid;place-items:center;text-align:center;padding:96px 24px;isolation:isolate}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);z-index:-2;will-change:transform}
+.b1{width:56%;height:140%;left:-14%;top:-20%;background:var(--b1)}.b2{width:48%;height:80%;right:-6%;top:-28%;background:var(--b2)}.b3{width:46%;height:70%;right:4%;bottom:-42%;background:var(--b3)}
+.grain{position:absolute;inset:0;z-index:-1;opacity:.5;mix-blend-mode:soft-light;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.6 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.sub{margin:0 0 24px;font-size:1.35rem;color:var(--muted);font-style:italic}
+.hero h1{font-size:clamp(2.7rem,6.4vw,5.4rem);max-width:14ch;margin:0 auto 38px;line-height:1.06}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.1em}
+.hero h1 .w i{display:inline-block;font-style:normal;transform:translateY(105%);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--n)*80ms + 120ms)}
+@keyframes up{to{transform:none}}
+.cta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.status{margin-top:26px;font-size:.98rem;color:var(--muted)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#7cb342;margin-right:8px}.dot.off{background:var(--tangerine)}
+
+/* featured dishes */
+.nn{padding:72px 0 40px}
+.nn .in{padding-inline:clamp(0px,5vw,64px)}
+.nn .lead{margin:16px 0 22px;font-size:1.2rem}
+.more{color:var(--link);font-weight:700;font-size:1.15rem;display:inline-flex;gap:8px;align-items:center}
+.more svg{transition:transform .25s}.more:hover svg{transform:translateX(6px)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:34px}
+.dish{position:relative;aspect-ratio:1/1.1;border-radius:24px;overflow:hidden;isolation:isolate;display:block;color:#2E2A25}
+.dish canvas,.dish .art,.ph{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.ph{background:var(--photo,none) center/cover no-repeat;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.dish:hover .ph,.dish:focus-visible .ph{transform:scale(1.07)}
+.d1 .art{background:linear-gradient(95deg,#FAEDCD 0 22%,#F5C09F 40%,#D4E09B 66%,#9fb87a 100%)}
+.cap{position:absolute;left:14px;right:14px;bottom:14px;padding:14px 18px;border-radius:16px;background:rgba(254,250,224,.9);backdrop-filter:blur(8px);display:grid;grid-template-columns:1fr auto;gap:2px 14px;transition:transform .4s}
+.dish:hover .cap{transform:translateY(-4px)}
+.cap b{font-size:1.2rem;line-height:1.25;grid-column:1;grid-row:1}.cap span{font-size:.92rem;color:#5b5346;grid-column:1/-1;grid-row:2}.cap em{font-style:normal;font-weight:700;color:var(--reddish-brown);grid-column:2;grid-row:1;font-size:1.15rem}
+
+/* welcome */
+.wel{background:var(--soft);padding:100px 0;margin-top:70px}
+.wgrid{display:grid;grid-template-columns:1.05fr 1fr;gap:72px;align-items:center}
+.collage{position:relative;aspect-ratio:1/1.02}
+.fr{position:absolute;border-radius:22px;overflow:hidden;border:6px solid var(--cornsilk);box-shadow:0 18px 40px rgba(60,40,20,.18);transition:translate .25s ease-out}
+.fr .ph{z-index:0}
+.f1{left:0;top:0;width:62%;height:70%;rotate:-3deg;background:linear-gradient(160deg,#CCD5AE,#E9EDC9)}
+.f2{right:0;top:10%;width:42%;height:40%;rotate:4deg;background:linear-gradient(160deg,#FAEDCD,#F5C09F)}
+.f3{right:6%;bottom:0;width:52%;height:40%;rotate:-2deg;background:linear-gradient(160deg,#D4E09B,#CCD5AE)}
+.wel p{margin:18px 0 0;max-width:50ch;font-size:1.12rem}
+.wel .lead{color:var(--muted)}
+.facts{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:10px}
+.facts li{display:flex;gap:12px;align-items:center;font-weight:600}
+.facts li::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--tangerine) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232E2A25' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center/70% no-repeat;flex:none}
+.sig{font-style:italic;color:var(--brand);margin-top:22px!important}
+.wel .cta{justify-content:flex-start;margin-top:30px}
+
+/* reviews: google-style marquee */
+.rv{padding:104px 0 96px;overflow:hidden}
+.rhead{display:flex;justify-content:space-between;align-items:end;gap:28px;flex-wrap:wrap;margin-bottom:44px}
+.sum{display:flex;align-items:center;gap:16px;background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:14px 22px}
+.sum strong{font-size:2.4rem;line-height:1}.sum small{display:block;color:var(--muted)}
+.stars{display:inline-flex;gap:2px;color:#FBBC04}.stars svg{width:18px;height:18px}
+.lane{display:flex;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);margin-bottom:20px}
+.track{display:flex;gap:20px;padding-right:20px;flex:none;animation:slide var(--t,60s) linear infinite}
+.lane.rev .track{animation-direction:reverse}
+.lane:hover .track,.lane:focus-within .track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-100%)}}
+.rc{width:340px;flex:none;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 4px 14px rgba(60,40,20,.06);display:flex;flex-direction:column;gap:12px}
+.rt{display:flex;align-items:center;gap:12px}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#2E2A25;flex:none}
+.rt b{display:block;line-height:1.2}.rt small{color:var(--muted)}.rt svg.g{margin-left:auto;width:22px;height:22px;flex:none}
+.rm{display:flex;align-items:center;gap:10px;font-size:.88rem;color:var(--muted)}
+.rc p{margin:0;font-size:.98rem;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+
+/* footer */
+footer{background:var(--bg);border-top:2px solid var(--line)}
+.ftop{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:3rem;padding:64px 0 40px}
+.ftop p{margin:1rem 0 0;font-size:.95rem;max-width:44ch;color:var(--muted)}
+.ftop h3{font-size:1.1rem;color:var(--brand);margin:0 0 1rem}
+.ftop ul{list-style:none;margin:0;padding:0}.ftop li{margin-bottom:.75rem}.ftop li a{color:var(--link);transition:color .2s}.ftop li a:hover{color:var(--light-bronze);text-decoration:underline}
+.fbot{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:22px 0 34px;font-size:.9rem;color:var(--link);border-top:1px solid var(--line)}
+.fbot ul{display:flex;gap:1.5rem;list-style:none;margin:0;padding:0}.fbot a{color:var(--link);transition:color .2s}.fbot a:hover{color:var(--light-bronze)}
+
+/* dialog */
+dialog{border:0;border-radius:26px;padding:30px;width:min(420px,100% - 32px);background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(46,42,37,.5);backdrop-filter:blur(3px)}
+dialog[open]{animation:pop .35s both}@keyframes pop{from{opacity:0;transform:translateY(12px)}}
+dialog h3{font-size:1.8rem;margin-bottom:6px}dialog label{display:block;font-weight:700;font-size:.9rem;margin:14px 0 6px}
+dialog input,dialog select{width:100%;font:inherit;padding:11px 14px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink)}
+dialog .btn{width:100%;justify-content:center;margin-top:22px}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+@media (max-width:900px){
+  .burger{display:block}
+  .navbar nav{position:absolute;top:80px;left:0;right:0;background:var(--bg);border-bottom:2px solid var(--line);padding:16px 24px;display:none}
+  .navbar nav.open{display:block}.navbar ul{flex-direction:column;align-items:flex-start}.navbar .btn{margin:8px 0 0}
+  .cards,.lgrid,.ftop{grid-template-columns:1fr}.cards{gap:22px}.fbot{flex-direction:column}.info{grid-template-columns:1fr}
+  .rc{width:290px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero h1 .w i{transform:none}.lane{overflow-x:auto}.track[aria-hidden]{display:none}}
+</style>
+</head>
+<body>
+<header class="navbar"><div class="wrap">
+  <a href="#top" class="brand">LRC Kitchen</a>
+  <button class="burger" aria-label="Open menu" aria-expanded="false"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <nav id="nav"><ul>
+    <li><a href="menu.html" class="nl">Menu</a></li><li><a href="locations.html" class="nl">Locations</a></li><li><a href="#story" class="nl">Our story</a></li><li><a href="#reviews" class="nl">Reviews</a></li>
+    <li><button class="btn" data-book>Book a Table</button></li>
+  </ul></nav>
+</div></header>
+
+<main id="top">
+<section class="hero" id="hero">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grain"></div>
+  <div>
+    <p class="sub">Locally made. For every moment.</p>
+    <h1 id="h1">Food made nearby, for the moments that matter.</h1>
+    <div class="cta"><button class="btn" data-book>Book a Table</button><a class="btn ghost" href="#menu">See featured dishes</a></div>
+    <p class="status"><span class="dot" id="dot"></span><span id="st"></span></p>
+  </div>
+</section>
+
+<section class="nn" id="menu"><div class="wrap in">
+  <h2>Fresh from our kitchen</h2>
+  <p class="lead">Three plates our guests keep coming back for. The full menu changes with the harvest.</p>
+  <a class="more" href="menu.html">View the full menu <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+  <div class="cards">
+    <a class="dish d1" href="menu.html#starters"><span class="art"></span><span class="ph" data-photo="starter"></span><span class="cap"><b>Charred peaches &amp; burrata</b><em>$14</em><span>Honey, basil oil, toasted hazelnuts</span></span></a>
+    <a class="dish d2" href="menu.html#mains"><canvas data-art="waves"></canvas><span class="ph" data-photo="main"></span><span class="cap"><b>Herb-crusted lamb rack</b><em>$36</em><span>Rosemary jus, garden peas, mint</span></span></a>
+    <a class="dish d3" href="menu.html#desserts"><canvas data-art="stipple"></canvas><span class="ph" data-photo="dessert"></span><span class="cap"><b>Olive oil &amp; orange cake</b><em>$11</em><span>Vanilla cream, candied zest</span></span></a>
+  </div>
+</div></section>
+
+<section class="wel" id="story"><div class="wrap wgrid">
+  <div class="collage" id="collage" aria-hidden="true">
+    <div class="fr f1" data-d="14"><span class="ph" data-photo="welcome1"></span></div>
+    <div class="fr f2" data-d="-22"><span class="ph" data-photo="welcome2"></span></div>
+    <div class="fr f3" data-d="26"><span class="ph" data-photo="welcome3"></span></div>
+  </div>
+  <div>
+    <h2>Welcome to LRC Kitchen</h2>
+    <p>We’re a neighbourhood kitchen that believes a good meal doesn’t need to be complicated, only honest. Everything is cooked from scratch each morning with produce from growers within an hour of our door.</p>
+    <p>Whether it’s a quick lunch, a birthday or a Tuesday you want to feel special, there’s a seat for you. Come hungry. We’ll take care of the rest.</p>
+    <ul class="facts"><li>Cooked from scratch every morning</li><li>Ingredients from farms within an hour</li><li>A seat for every occasion</li></ul>
+    <p class="sig">The LRC Kitchen team</p>
+    <div class="cta"><button class="btn" data-book>Book a Table</button><a class="btn ghost" href="about.html">Our story</a></div>
+  </div>
+</div></section>
+
+<section class="rv" id="reviews"><div class="wrap">
+  <div class="rhead"><h2>Loved by our neighbours</h2>
+    <div class="sum"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23 12.3c0-.8-.1-1.500-.2-2.200H12v4.200h6.200a5.300 5.300 0 0 1-2.300 3.500v2.800h3.700c2.200-2 3.400-5 3.400-8.300Z"/><path fill="#34A853" d="M12 23.500c3.100 0 5.700-1 7.600-2.800l-3.700-2.800c-1 .7-2.300 1.100-3.900 1.100-3 0-5.500-2-6.400-4.700H1.800v2.900A11.500 11.500 0 0 0 12 23.500Z"/><path fill="#FBBC04" d="M5.600 14.300a6.900 6.900 0 0 1 0-4.500V6.900H1.800a11.500 11.500 0 0 0 0 10.300l3.800-2.900Z"/><path fill="#EA4335" d="M12 5.500c1.700 0 3.200.6 4.400 1.700l3.300-3.300A11.500 11.500 0 0 0 1.800 6.900l3.800 2.900C6.500 7.500 9 5.500 12 5.500Z"/></svg>
+      <div><strong>4.8</strong> <span class="stars" id="sumstars"></span><small>Based on 312 Google reviews</small></div></div></div>
+  <div class="lane" id="l1"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="ftop">
+    <div><a href="#top" class="brand">LRC Kitchen</a><p>A place to make every moment unforgettable. Locally sourced, cooked from scratch and served with care.</p></div>
+    <div><h3>Features</h3><ul><li><a href="about.html">About Us</a></li><li><a href="#" data-book>Book a Table</a></li><li><a href="menu.html">Menu</a></li><li><a href="#">Careers</a></li></ul></div>
+    <div><h3>Support</h3><ul><li><a href="#">Contact</a></li><li><a href="#">Support</a></li><li><a href="#">Legal</a></li></ul></div>
+  </div>
+  <div class="fbot"><p style="margin:0">&copy; 2026 LRC, Inc. All rights reserved.</p>
+    <ul aria-label="Social media">
+      <li><a href="#" aria-label="Our Facebook Page"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8.500c0-.3.2-.5.5-.5Z"/></svg></a></li>
+      <li><a href="#" aria-label="Our Instagram Profile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/></svg></a></li>
+      <li><a href="#" aria-label="Our TikTok Profile"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M16 3c.3 2.300 1.700 3.800 4 4v3.200c-1.500 0-2.900-.5-4-1.300V15a6 6 0 1 1-6-6v3.300a2.800 2.800 0 1 0 2.800 2.700V3H16Z"/></svg></a></li>
+    </ul></div>
+</div></footer>
+
+<dialog id="dlg"><form id="f" method="dialog">
+  <h3 id="dt">Book a table</h3><p id="dp" style="margin:0;color:var(--muted)">We’ll hold it for 15 minutes.</p>
+  <div id="fields"><label for="dd">Date</label><input id="dd" type="date" required>
+  <div class="row"><div><label for="tt">Time</label><input id="tt" type="time" value="19:00" required></div><div><label for="gg">Guests</label><select id="gg"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7+</option></select></div></div>
+  <button class="btn" type="submit">Reserve table</button></div>
+  <button class="btn ghost" type="button" id="cl" style="margin-top:10px">Close</button>
+</form></dialog>
+
+<script>
+(function(){
+  var rm=matchMedia('(prefers-reduced-motion:reduce)').matches,$=function(s){return document.querySelector(s)};
+
+  // hero: headline reveal + blobs follow the pointer
+  var h=$('#h1');h.setAttribute('aria-label',h.textContent);
+  h.innerHTML=h.textContent.trim().split(/\s+/).map(function(w,i){return '<span class="w" aria-hidden="true"><i style="--n:'+i+'">'+w+'</i></span>'}).join(' ');
+  var hero=$('#hero'),bl=[].slice.call(hero.querySelectorAll('.blob')),tx=0,ty=0,cx=0,cy=0;
+  hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5});
+  hero.addEventListener('pointerleave',function(){tx=ty=0});
+  (function tick(t){cx+=(tx-cx)*.05;cy+=(ty-cy)*.05;bl.forEach(function(b,i){var k=(i+1)*46,s=rm?0:Math.sin(t/2400+i*2)*14;b.style.transform='translate('+(cx*k+s)+'px,'+(cy*k+s*.6)+'px)'});requestAnimationFrame(tick)})(0);
+
+  // stippled card art
+  function rnd(a,b){return a+Math.random()*(b-a)}
+  document.querySelectorAll('canvas[data-art]').forEach(function(c){
+    var ctx=c.getContext('2d'),W,H,P=[],kind=c.dataset.art,hov=false,ph=0;
+    function build(){var r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=c.width=r.width*d;H=c.height=r.height*d;P=[];
+      if(kind==='waves'){for(var k=0;k<2;k++)for(var i=0;i<1700;i++){var t=Math.random(),y=H*(k?.74:.3)+Math.sin(t*6+(k?3.2:0))*H*.14,o=(Math.random()+Math.random()+Math.random()-1.5)*H*.12;P.push({x:t*W,y:y+o,r:rnd(1.2,3.6)*d,a:Math.random()*6.28})}}
+      else{for(var j=0;j<9000;j++){var x=Math.random()*W,y=Math.random()*H,q=(x/W+y/H)/2;if(Math.random()<.85-q*.55)P.push({x:x,y:y,r:rnd(.6,1.3)*d,a:Math.random()*6.28})}}draw(0)}
+    function draw(t){ctx.fillStyle=kind==='waves'?'#CCD5AE':'#FAEDCD';ctx.fillRect(0,0,W,H);ctx.fillStyle=kind==='waves'?'#FEFAE0':'#D4A373';var a=hov?6:0;P.forEach(function(p){ctx.fillRect(p.x+Math.cos(p.a+t)*a,p.y+Math.sin(p.a+t*1.3)*a,p.r,p.r)})}
+    function loop(){ph+=.03;draw(ph);if(hov)requestAnimationFrame(loop)}
+    var card=c.parentElement;
+    function on(){if(rm||hov)return;hov=true;loop()}function off(){hov=false;draw(0)}
+    ['pointerenter','focus'].forEach(function(e){card.addEventListener(e,on)});['pointerleave','blur'].forEach(function(e){card.addEventListener(e,off)});
+    build();addEventListener('resize',build)});
+
+  // photos: set a path for each slot (e.g. 'assets/img/starter.jpg'); empty slots keep the painted fallback
+  var PHOTOS={starter:'',main:'',dessert:'',welcome1:'',welcome2:'',welcome3:''};
+  document.querySelectorAll('[data-photo]').forEach(function(el){var u=PHOTOS[el.dataset.photo];if(u)el.style.setProperty('--photo','url("'+u+'")')});
+  // collage drifts with the pointer
+  var col=$('#collage');
+  if(col&&!rm){var host=col.parentElement;host.addEventListener('pointermove',function(e){var r=host.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;col.querySelectorAll('.fr').forEach(function(f){var d=+f.dataset.d;f.style.translate=(x*d)+'px '+(y*d)+'px'})});host.addEventListener('pointerleave',function(){col.querySelectorAll('.fr').forEach(function(f){f.style.translate=''})})}
+  // open-now note
+  var dn=new Date(),day=dn.getDay(),hr=dn.getHours()+dn.getMinutes()/60,o=day!==1&&hr>=11&&hr<22;
+  $('#dot').classList.toggle('off',!o);
+  $('#st').textContent=o?'Open now until 10 pm':(day===1?'Closed Mondays, back Tuesday at 11 am':'Opens at 11 am');
+
+  // google-style review ribbon
+  var star='<svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.900 6.300 6.800.8-5 4.700 1.300 6.800L12 17.200 6 20.600l1.300-6.800-5-4.700 6.800-.8L12 2Z"/></svg>';
+  var S=star+star+star+star+star;$('#sumstars').innerHTML=S;
+  var G='<svg class="g" viewBox="0 0 24 24" aria-label="Google"><path fill="#4285F4" d="M23 12.300c0-.8-.1-1.500-.2-2.200H12v4.200h6.200a5.300 5.300 0 0 1-2.300 3.500v2.800h3.700c2.200-2 3.400-5 3.400-8.300Z"/><path fill="#34A853" d="M12 23.500c3.100 0 5.700-1 7.600-2.800l-3.700-2.800c-1 .7-2.300 1.100-3.900 1.100-3 0-5.500-2-6.400-4.700H1.800v2.900A11.500 11.500 0 0 0 12 23.500Z"/><path fill="#FBBC04" d="M5.600 14.300a6.900 6.900 0 0 1 0-4.500V6.900H1.800a11.500 11.500 0 0 0 0 10.300l3.800-2.900Z"/><path fill="#EA4335" d="M12 5.500c1.700 0 3.200.6 4.400 1.700l3.300-3.300A11.500 11.500 0 0 0 1.800 6.900l3.800 2.900C6.500 7.500 9 5.500 12 5.500Z"/></svg>';
+  var R=[['Maya Roy','Local Guide · 41 reviews','2 weeks ago','#CCD5AE','The lamb was unreal and the team handled our whole table without us lifting a finger. Already planning the next birthday here.'],
+    ['Daniel Chen','12 reviews','a month ago','#FAEDCD','Our rehearsal dinner was perfect. They remembered every detail from the tasting and the staff were so warm.'],
+    ['Priya Nair','Local Guide · 87 reviews','3 weeks ago','#F19C79','Charred peaches and burrata is the best starter I’ve had all year. Honest food, beautifully cooked.'],
+    ['Tomas Leblanc','5 reviews','a week ago','#D4E09B','Friday lunch regular. You can taste that the ingredients are local and that someone cares about every plate.'],
+    ['Sophie Martin','Local Guide · 23 reviews','2 months ago','#E9EDC9','Cozy, bright and never rushed. The olive oil cake is dangerous. We brought the kids and they loved it too.'],
+    ['Ahmed Karim','9 reviews','5 days ago','#D4A373','Booked online in a minute, seated right on time. Pappardelle was rich, fresh and exactly what I wanted.'],
+    ['Julie Tremblay','Local Guide · 56 reviews','a month ago','#CCD5AE','We hosted a team lunch for 30 and everything ran smoothly. Great vegetarian options too, which is rare.'],
+    ['Marc Dubois','3 reviews','2 weeks ago','#FAEDCD','Lovely terrace, lovely people. The steelhead was cooked perfectly. We’ll be back this weekend.']];
+  function card(r){return '<article class="rc"><div class="rt"><span class="av" style="background:'+r[3]+'">'+r[0].charAt(0)+'</span><span><b>'+r[0]+'</b><small>'+r[1]+'</small></span>'+G+'</div><div class="rm"><span class="stars">'+S+'</span>'+r[2]+'</div><p>'+r[4]+'</p></article>'}
+  function lane(el,list,t){var html=list.map(card).join('');el.innerHTML='<div class="track" style="--t:'+t+'s">'+html+'</div><div class="track" aria-hidden="true" style="--t:'+t+'s">'+html+'</div>'}
+  lane($('#l1'),R,90);
+
+  // nav + booking dialog
+  var bg=$('.burger'),nav=$('#nav');bg.onclick=function(){bg.setAttribute('aria-expanded',nav.classList.toggle('open'))};
+  var dlg=$('#dlg'),f=$('#f'),n=new Date();n.setDate(n.getDate()+1);$('#dd').value=n.toISOString().slice(0,10);
+  document.querySelectorAll('[data-book]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();nav.classList.remove('open');$('#fields').style.display='';$('#dt').textContent='Book a table';$('#dp').textContent='We’ll hold it for 15 minutes.';dlg.showModal()})});
+  $('#cl').onclick=function(){dlg.close()};dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+  f.addEventListener('submit',function(e){e.preventDefault();var g=$('#gg').value;$('#dt').textContent='Table held';
+    $('#dp').textContent=new Date($('#dd').value+'T12:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})+' at '+$('#tt').value+' for '+g+(g==='1'?' guest.':' guests.');$('#fields').style.display='none'});
+})();
+</script>
+</body>
+</html>
