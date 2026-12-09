@@ -1,5 +1,8 @@
+* {
+	font-family: 'Playfair Display', Georgia, serif;
+}
+
 body {
-	font-family: sans-serif;
 	padding: 20px;
 }
 
@@ -8,19 +11,18 @@ nav ul, footer ul {
 	justify-content: center;
 	gap: 15px;
 	list-style: none;
+	padding: 0;
 }
 
 .location, .contact{
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-	gap: 40px;
-	margin: 20px;
-	place-items: center;
+	padding: 20px;
+    outline: 1px solid black;
+    text-align: center;
 }
 
 .contact a {
 	display: block;
-	margin:auto;
+	margin: 10px 0;
 }
 
 .contact {
@@ -34,7 +36,7 @@ footer {
 
 h3 {
 	text-align: center;
-	font-family: sans-serif;
+	margin-bottom: 20px;
 }
 
 header {
@@ -43,13 +45,29 @@ header {
 
 .main {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: 1fr 1fr;
   gap: 40px;
   margin: auto;
-  max-width: 800px;
-  height: 300px;
 }
 
-div {
-	outline: 1px solid black;
+.message {
+    grid-column: 1 / 3;
+    justify-self: center;
+    width: 100%;
+    max-width: 700px;
+    text-align: center;
+    border: 1px solid black;
+    padding: 20px;
 }
+
+form {
+	display: grid;
+	gap: 10px;
+	
+}
+
+input, textarea {
+	padding: 10px;
+	resize:none;
+}
+
