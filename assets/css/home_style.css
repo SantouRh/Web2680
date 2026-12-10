@@ -29,12 +29,12 @@ a {
     cursor: pointer;
     background: var(--light-brown);
     color: var(--light-yellow);
-    transition: transform 0.2s, background 0.2s;
+    transition: transform 0.3s, background 0.3s;
 }
 
 .btn:hover {
     background: var(--reddish-brown);
-    transform: translateY(-2px);
+    transform: translateY(-5px);
 }
 
 .btn.ghost {
@@ -78,7 +78,7 @@ h2 {
 .hero {
     position: relative;
     overflow: hidden;
-    min-height: 580px;
+    min-height: 480px;
     display: grid;
     place-items: center;
     text-align: center;
@@ -125,7 +125,7 @@ h2 {
     opacity: 0.5;
     mix-blend-mode: soft-light;
     pointer-events: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.6 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-image: url("../img/home/grain.svg");
 }
 
 .sub {
@@ -215,11 +215,11 @@ h2 {
     align-items: center;
 }
 
-.more svg {
+.more i {
     transition: transform 0.25s;
 }
 
-.more:hover svg {
+.more:hover i {
     transform: translateX(6px);
 }
 
@@ -408,7 +408,7 @@ h2 {
     width: 22px;
     height: 22px;
     border-radius: 50%;
-    background: var(--tangerine) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232E2A25' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center / 70% no-repeat;
+    background: var(--tangerine) url("../img/home/check.svg") center / 70% no-repeat;
     flex: none;
 }
 
@@ -439,26 +439,6 @@ h2 {
     gap: 28px;
     flex-wrap: wrap;
     margin-bottom: 44px;
-}
-
-.sum {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    background: var(--surface);
-    border: 2px solid var(--line);
-    border-radius: 20px;
-    padding: 14px 22px;
-}
-
-.sum strong {
-    font-size: 2.4rem;
-    line-height: 1;
-}
-
-.sum small {
-    display: block;
-    color: var(--muted);
 }
 
 .stars {

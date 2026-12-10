@@ -28,12 +28,10 @@
 
 :root{
     /* Colors Olive and Pastel Theme Pallete */
-    --green-tea: #CCD5AE;
     --beige: #E9EDC9;
     --cornsilk: #FEFAE0;
     --papaya-whip: #FAEDCD;
     --light-bronze: rgb(212, 163, 115);
-    --vanilla-cust: #D4E09B;
     --light-yellow: #F6F4D2;
     --tangerine: #F19C79;
     --reddish-brown: rgb(164, 74, 63);
@@ -47,8 +45,6 @@
     --muted: #6d6558;
     --brand: var(--reddish-brown);
     --link: var(--light-brown);
-    --block: var(--light-brown);
-    --block-ink: var(--cornsilk);
     --line: var(--papaya-whip);
 
     /* Hero blob colors */
@@ -65,7 +61,7 @@
     --footer-link-weight: 500;
 }
 
-:root[data-theme="dark"] {
+/* :root[data-theme="dark"] {
     --bg: #1d1a15;
     --surface: #27231c;
     --soft: #2a2d20;
@@ -96,7 +92,7 @@
         --b2: #4a3d1f;
         --b3: #5a3426;
     }
-}
+} */
     
 /* =====================================
     GENERAL STYLE - to be modified as we advance
@@ -111,9 +107,7 @@ body {
     font-weight: 500; 
     font-style: normal;
     font-size: 1.0625rem;
-    line-height: 1.65;
     line-height: 1.6;
-    color: var(--color-text); 
     background: var(--bg);
     color: var(--ink);
 }
@@ -141,10 +135,6 @@ html {
     position: sticky; 
     top: 0; 
     z-index: 1000;
-}
-.navbar {
-    background-color: color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter: blur(10px);
 }
 
 .navbar_list{ 
@@ -545,7 +535,6 @@ header.navbar .burger:focus-visible {
 }
 
 /* ABOUT PAGE RESPONSIVENESS */
-
 @media (max-width: 700px) {
     .about-section,
     .about-section.reverse {
