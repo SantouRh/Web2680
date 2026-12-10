@@ -4,20 +4,12 @@
 		<meta charset="UTF-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<title>Contact</title>
+		<link rel= "stylesheet" href="../../assets/css/style.css">
 		<link rel = "stylesheet" href = "../../assets/css/Contact_Style.css"/>
+		<script defer src="../../assets/js/contact.js"></script>
 	</head>
+	<div data-include="header"></div>
 	<body>
-		<nav>
-			<ul><!--delete later-->
-				<li>Home</li>
-				<li>Menu</li>
-				<li>About us</li>
-				<li>Reservations</li>
-				<li>Contact Us</li>
-				<li>Ordering</li>
-			</ul>
-		</nav>
-
 		<header>
 			<h1>Contact Us</h1>
 		</header>
@@ -25,7 +17,16 @@
 		<div class = "main">
 			<div class = "location">
 				<h3>Location</h3>
-				<address>123 address dr city name, BC, 111-111</address>
+				<address>805 Tru Way, Kamloops, BC V2C 0C8</address>
+				<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d80936.50090599415!2d-120.32737279999999!3d50.659328!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x537e2c5fd4b3fa8d%3A0x9373b6f9763ebbf4!2sThompson%20Rivers%20University!5e0!3m2!1sen!2sca!4v1796938870984!5m2!1sen!2sca"
+				width="600" 
+				height="450" 
+				style="border:0;" 
+				allowfullscreen="" 
+				loading="lazy" 
+				referrerpolicy="strict-origin-when-cross-origin">
+				</iframe>
+				
 			</div>
 
 			<div class = "contact">
@@ -37,27 +38,21 @@
 			<div class = "message">
 				<h3>Send Us a Message</h3>
 
-				<form>
+				<form id = "contactForm">
 					<label for = "name">name</label>
-					<input type = "text" id = "name" name = "name" required>
+					<input type = "text" id = "name" name = "name">
 
 					<label for = "Email">email</label>
-					<input type = "email" id = "email" name = "email" required>
+					<input type = "email" id = "email" name = "email">
 
 					<label for = "Message">message</label>
-					<textarea id = "message" name= "message" rows = "5" required></textarea>
+					<textarea id = "message" name= "message" rows = "5"></textarea>
 
+					<div id="errors"></div>
 					<button type="submit">Submit</button>
 				</form>
 			</div>
 		</div>
-
-		<footer>
-			<ul>
-				<li>About us</li>
-				<li>Contact Us</li>
-				<li>Follow us</li>
-			</ul>
-		</footer>
 	</body>
+	<div data-include="footer"></div>
 </html>
