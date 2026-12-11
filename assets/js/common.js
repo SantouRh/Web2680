@@ -1,6 +1,6 @@
 // Loads the header and footer page
 (function () {
-    
+
     const partialsUrl = new URL('../../web/partials/', document.currentScript.src);
 
     async function loadPartial(el) {
@@ -15,4 +15,16 @@
     }
 
     document.querySelectorAll('[data-include]').forEach(loadPartial);
+
+    // Mobile menu button.
+    document.addEventListener('click', function (e) {
+        const burger = e.target.closest('.burger');
+        if (!burger) return;
+
+        const nav = document.querySelector('#nav');
+        if (!nav) return;
+
+        const isOpen = nav.classList.toggle('open');
+        burger.setAttribute('aria-expanded', isOpen);
+    });
 })();

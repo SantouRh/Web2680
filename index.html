@@ -6,19 +6,147 @@
     <title>LRC Kitchen</title>
     <link rel="stylesheet" href="assets/css/fontawesome_ico/css/all.min.css">
     <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/home_style.css">
     <script src="assets/js/common.js" defer></script>
+    <script src="assets/js/home.js" defer></script>
 </head>
 <body>
     <div data-include="header"></div>
 
-    <main class="content">
-        <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Corporis itaque vero accusamus officiis corrupti! Quos at, 
-            sit deleniti mollitia asperiores quis, beatae ad accusamus perferendis necessitatibus ex nobis quod quasi.
-            Lorem ipsum dolor, sit amet consectetur adipisicing elit. Sapiente, perspiciatis accusamus corporis recusandae quae
-            temporibus nisi non voluptatum placeat qui, possimus eligendi tenetur labore blanditiis pariatur aliquam quisquam cupiditate est?
-        </p>
+    <main id="top">
+        <!-- ===== Hero Section ===== -->
+        <section class="hero" id="hero">
+            <div class="blob b1"></div>
+            <div class="blob b2"></div>
+            <div class="blob b3"></div>
+            <div class="grain"></div>
+
+            <div>
+                <p class="sub">Locally made. For every moment.</p>
+                <h1 id="h1">Food made nearby, for the moments that matter.</h1>
+
+                <div class="cta">
+                    <a class="btn" href="#">Book a Table</a>
+                    <a class="btn ghost" href="#menu">See featured dishes</a>
+                </div>
+
+                <!-- Open Now message -->
+                <p class="status"><span class="dot" id="dot"></span><span id="st"></span></p>
+            </div>
+        </section>
+
+        <!-- ===== Featured dishes ===== -->
+        <section class="nn" id="menu">
+            <div class="wrap in">
+                <h2>Fresh from our kitchen</h2>
+                <p class="lead">
+                    Three plates our guests keep coming back for. The full menu changes with the harvest.
+                </p>
+
+                <a class="more" href="#">
+                    View the full menu
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+
+                <div class="cards">
+                    <a class="dish d1" href="menu.html#starters">
+                        <span class="art"></span>
+                        <span class="ph" data-photo="starter"></span>
+                        <span class="cap">
+                            <b>Charred peaches &amp; burrata</b>
+                            <em>$14</em>
+                            <span>Honey, basil oil, toasted hazelnuts</span>
+                        </span>
+                    </a>
+
+                    <a class="dish d2" href="menu.html#mains">
+                        <canvas data-art="waves"></canvas>
+                        <span class="ph" data-photo="main"></span>
+                        <span class="cap">
+                            <b>Herb-crusted lamb rack</b>
+                            <em>$36</em>
+                            <span>Rosemary jus, garden peas, mint</span>
+                        </span>
+                    </a>
+
+                    <a class="dish d3" href="menu.html#desserts">
+                        <canvas data-art="stipple"></canvas>
+                        <span class="ph" data-photo="dessert"></span>
+                        <span class="cap">
+                            <b>Olive oil &amp; orange cake</b>
+                            <em>$11</em>
+                            <span>Vanilla cream, candied zest</span>
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Welcome ===== -->
+        <section class="wel" id="story">
+            <div class="wrap wgrid">
+                <div class="collage" id="collage" aria-hidden="true">
+                    <div class="fr f1" data-d="14">
+                        <span class="ph" data-photo="welcome1"></span>
+                    </div>
+                    <div class="fr f2" data-d="-22">
+                        <span class="ph" data-photo="welcome2"></span>
+                    </div>
+                    <div class="fr f3" data-d="26">
+                        <span class="ph" data-photo="welcome3"></span>
+                    </div>
+                </div>
+
+                <div>
+                    <h2>Welcome to LRC Kitchen</h2>
+                    <p>
+                        We’re a neighbourhood kitchen that believes a good meal doesn’t need to be complicated,
+                        only honest. Everything is cooked from scratch each morning with produce from growers
+                        within an hour of our door.
+                    </p>
+                    <p>
+                        Whether it’s a quick lunch, a birthday or a Tuesday you want to feel special,
+                        there’s a seat for you. Come hungry. We’ll take care of the rest.
+                    </p>
+
+                    <ul class="facts">
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i>Cooked from scratch every morning</li>
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i>Ingredients from farms within an hour</li>
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i>A seat for every occasion</li>
+                    </ul>
+
+                    <p class="sig">The LRC Kitchen team</p>
+
+                    <div class="cta">
+                        <a class="btn" href="#">Book a Table</a>
+                        <a class="btn ghost" href="#">Our story</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Reviews ===== -->
+        <section class="rv" id="reviews">
+            <div class="wrap">
+                <div class="rhead">
+                    <h2>Loved by our neighbours</h2>
+
+                    <!-- <div class="sum">
+                        <i class="fa-brands fa-google" aria-hidden="true"></i>
+                        <div>
+                            <strong>4.8</strong>
+                            <span class="stars" id="sumstars"></span>
+                            <small>Based on 312 Google reviews</small>
+                        </div>
+                    </div> -->
+                </div>
+
+                <!-- review cards are built by home.js -->
+                <div class="lane" id="l1"></div>
+            </div>
+        </section>
     </main>
-    
+
     <div data-include="footer"></div>
 </body>
 </html>
