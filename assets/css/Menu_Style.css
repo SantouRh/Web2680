@@ -1,63 +1,216 @@
+* {
+    box-sizing: border-box;
+}
+
 body {
-    font-family: 'Playfair Display', Georgia, serif;
-}
-
-nav ul {
-    display: flex;
-    justify-content: center;
-    list-style: none;
-	gap: 15px;
-}
-
-#Categories,
-#Diet {
-    list-style: none;
-}
-
-#Categories li, #Diet li {
-    margin-bottom: 15px;
-}
-
-h4 {
-    text-align: center;
-}
-
-.SideBar {
-    display: grid;
-    grid-template-columns: 250px 1fr;
-    gap: 40px;
-    margin: 20px;
-}
-
-.Aside {
-    outline: 1px solid black;
-}
-
-.Aside ul {
+    font-family: var(--playfair-font);
+    margin: 0;
     padding: 20px;
-    margin: 20px;
+
+    background-color: var(--cornsilk);
+    color: var(--ink);
 }
 
 header h1 {
     text-align: center;
     font-size: 3rem;
+    margin-bottom: 30px;
+    color: var(--reddish-brown);
 }
 
-h3 {
+.content {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 2rem;
+
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+aside {
+    background-color: var(--beige);
+    border: 2px solid var(--light-bronze);
+
+    padding: 20px;
+    border-radius: 15px;
+
+    height: fit-content;
+
+    position: sticky;
+    top: 100px;
+}
+
+aside h4 {
     text-align: center;
-    font-family: 'Playfair Display', Georgia, serif;
+    color: var(--reddish-brown);
+    margin-top: 0;
+}
+
+#Categories, #Diet {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#Categories li, #Diet li {
+    margin-bottom: 12px;
+}
+
+#Categories a {
+    display: block;
+    text-decoration: none;
+    color: var(--light-brown);
+    padding: 8px 10px;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+#Categories a:hover {
+    background-color: var(--green-tea);
+    color: var(--reddish-brown);
+}
+
+#Diet button {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--light-bronze);
+    border-radius: 8px;
+    background-color: var(--green-tea);
+    color: var(--ink);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: 0.2s;
+}
+
+#Diet button:hover {
+    background-color: var(--reddish-brown);
+    color: var(--cornsilk);
+}
+
+main {
+    overflow-x: auto;
 }
 
 .menuItems {
-    display: grid;
-    grid-template-columns: 1fr 400px;
-    gap: 40px;
-    align-items: center;
     margin-bottom: 50px;
 }
 
-.menuImage img {
+.menuItems h2 {
+    text-align: center;
+    color: var(--reddish-brown);
+    margin-bottom: 15px;
+}
+
+.menuTable {
     width: 100%;
-    height: auto;
-    display: block;
+    border-collapse: collapse;
+    background-color: var(--surface);
+    table-layout: fixed;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.menuTable th {
+    background-color: var(--light-bronze);
+    color: var(--cornsilk);
+
+    font-weight: 700;
+}
+
+.menuTable th, .menuTable td {
+    border: 1px solid var(--papaya-whip);
+    padding: 12px;
+    text-align: left;
+    vertical-align: middle;
+    word-wrap: break-word;
+}
+
+.menuTable tr:nth-child(even) {
+    background-color: var(--papaya-whip);
+}
+
+.menuTable tr:hover {
+    background-color: var(--green-tea);
+}
+
+.menuTable img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.menuTable th:first-child, .menuTable td:first-child {
+    width: 120px;
+}
+
+.menuTable th:last-child, .menuTable td:last-child {
+    width: 90px;
+    text-align: center;
+}
+
+@media (max-width: 900px) {
+    .content {
+        grid-template-columns: 1fr;
+    }
+
+    aside {
+        position: static;
+        width: 100%;
+    }
+
+    #Categories, #Diet {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    #Categories li, #Diet li {
+        margin: 0;
+    }
+
+    #Diet button {
+        width: auto;
+        padding: 10px 15px;
+    }
+
+    .menuTable img {
+        width: 80px;
+        height: 80px;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    header h1 {
+        font-size: 2rem;
+    }
+
+    .content {
+        gap: 1rem;
+    }
+
+    .menuTable {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .menuTable th, .menuTable td {
+        padding: 8px;
+    }
+
+    .menuTable img {
+        width: 60px;
+        height: 60px;
+    }
+
+    .menuTable th:first-child, .menuTable td:first-child {
+        width: 80px;
+    }
 }
