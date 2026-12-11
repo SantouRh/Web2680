@@ -6,13 +6,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<<<<<<< Updated upstream
     <title>Demo Payment | LRC Kitchen</title>
+=======
+    <meta name="description" content="LRC Kitchen online ordering checkout page.">
+    <meta name="author" content="LRC Kitchen">
+
+    <title>Payment | LRC Kitchen</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+>>>>>>> Stashed changes
 
     <link rel="stylesheet" href="../../assets/css/Payment_Style.css">
 </head>
 
 <body>
 
+<<<<<<< Updated upstream
     <div class="payment-container">
 
         <div class="payment-header">
@@ -128,6 +142,155 @@
         </div>
 
     </div>
+=======
+    <main class="payment-page">
+
+        <!-- PAGE HEADING -->
+        <header class="payment-heading">
+
+            <p class="payment-eyebrow">LRC KITCHEN</p>
+
+            <h1>Complete Your Order</h1>
+
+            <p>Review your order and enter your payment details.</p>
+
+        </header>
+
+
+        <!-- ORDER SUMMARY -->
+        <section class="payment-order-summary">
+
+            <h2>Order Summary</h2>
+
+            <p id="payment-customer">
+                Customer: Waiting for order details...
+            </p>
+
+            <p id="payment-order-type"></p>
+
+
+            <!-- ORDER ITEMS -->
+            <div id="payment-items">
+
+                <p>Your selected items will appear here.</p>
+
+            </div>
+
+
+            <!-- PAYMENT BREAKDOWN -->
+            <div class="payment-total">
+
+                <p>
+                    Subtotal
+                    <span id="payment-subtotal">$0.00</span>
+                </p>
+
+                <p>
+                    Promotional Savings
+                    <span id="payment-discount">-$0.00</span>
+                </p>
+
+                <p>
+                    Tax (5%)
+                    <span id="payment-tax">$0.00</span>
+                </p>
+
+                <p class="payment-grand-total">
+                    Total
+                    <span id="payment-total">$0.00</span>
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- PAYMENT FORM -->
+        <section class="payment-form-section">
+
+            <h2>Payment Details</h2>
+
+            <p class="demo-warning">
+                This is a demonstration checkout. Do not enter real payment information.
+                No actual payment will be processed.
+            </p>
+
+
+            <form id="payment-form">
+
+                <label for="card-name">
+                    Name on Card *
+                </label>
+
+                <input type="text"
+                    id="card-name"
+                    name="card-name"
+                    placeholder="Cardholder name"
+                    required
+                    minlength="2">
+
+
+                <label for="card-number">
+                    Card Number *
+                </label>
+
+                <input type="text"
+                    id="card-number"
+                    name="card-number"
+                    placeholder="Enter card number"
+                    inputmode="numeric"
+                    autocomplete="off"
+                    maxlength="23"
+                    pattern="[0-9 ]{13,23}"
+                    required>
+
+
+                <label for="card-expiry">
+                    Expiry Date *
+                </label>
+
+                <input type="month"
+                    id="card-expiry"
+                    name="card-expiry"
+                    required>
+
+
+                <label for="card-cvv">
+                    Security Code *
+                </label>
+
+                <input type="password"
+                    id="card-cvv"
+                    name="card-cvv"
+                    placeholder="CVV"
+                    inputmode="numeric"
+                    autocomplete="off"
+                    maxlength="4"
+                    pattern="[0-9]{3,4}"
+                    required>
+
+
+                <button type="submit" id="pay-button">
+                    Complete Payment
+                </button>
+
+
+                <p id="payment-message"
+                    role="status"
+                    aria-live="polite"></p>
+
+            </form>
+
+        </section>
+
+
+        <!-- DISCLAIMER -->
+        <p class="payment-disclaimer">
+            Payment processing is simulated for this website prototype.
+        </p>
+
+    </main>
+>>>>>>> Stashed changes
 
 
     <script src="../../assets/js/payment.js"></script>

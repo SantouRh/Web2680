@@ -1,7 +1,13 @@
 
+<<<<<<< Updated upstream
 /* =====================================
    LRC KITCHEN - PAYMENT PAGE
 ===================================== */
+=======
+/* =========================================
+   LRC KITCHEN - PAYMENT PAGE
+========================================= */
+>>>>>>> Stashed changes
 
 * {
     box-sizing: border-box;
@@ -9,6 +15,7 @@
 
 body {
     margin: 0;
+<<<<<<< Updated upstream
     padding: 25px;
     background-color: #FEFAE0;
     color: #2E2A25;
@@ -37,10 +44,43 @@ body {
 .payment-header h1 {
     font-family: 'Quesha', sans-serif;
     font-size: 2.8rem;
+=======
+    padding: 20px;
+
+    background: #FEFAE0;
+    color: #2E2A25;
+
+    font-family: 'Playfair Display', Georgia, serif;
+}
+
+.payment-page {
+    max-width: 580px;
+    margin: 0 auto;
+}
+
+/* ---------- HEADING ---------- */
+
+.payment-heading {
+    text-align: center;
+    padding: 15px 10px 25px;
+}
+
+.payment-eyebrow {
+    color: #A44A3F;
+    letter-spacing: 3px;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+.payment-heading h1 {
+    font-family: 'Quesha', 'Playfair Display', Georgia, serif;
+    font-size: 2.7rem;
+>>>>>>> Stashed changes
     font-weight: normal;
     margin: 8px 0;
 }
 
+<<<<<<< Updated upstream
 .payment-header p {
     color: #71665C;
 }
@@ -71,14 +111,50 @@ body {
 .payment-form h2 {
     font-family: 'Quesha', sans-serif;
     font-size: 1.8rem;
+=======
+.payment-heading > p:last-child {
+    color: #6D6558;
+    font-size: 0.9rem;
+}
+
+/* ---------- ORDER SUMMARY ---------- */
+
+.payment-order-summary,
+.payment-form-section {
+    padding: 22px;
+    margin-bottom: 22px;
+
+    background: #FFFFFF;
+
+    border: 1px solid #D4A373;
+    border-radius: 10px;
+
+    box-shadow: 0 5px 16px rgba(46, 42, 37, 0.08);
+}
+
+.payment-order-summary h2,
+.payment-form-section h2 {
+    font-family: 'Quesha', 'Playfair Display', Georgia, serif;
+    font-size: 1.9rem;
+>>>>>>> Stashed changes
     font-weight: normal;
     margin-top: 0;
 }
 
+<<<<<<< Updated upstream
+=======
+#payment-customer,
+#payment-order-type {
+    font-size: 0.9rem;
+    color: #6D6558;
+}
+
+>>>>>>> Stashed changes
 .payment-item {
     display: flex;
     justify-content: space-between;
     gap: 12px;
+<<<<<<< Updated upstream
     margin: 10px 0;
     font-size: 0.9rem;
 }
@@ -107,10 +183,50 @@ body {
     padding: 12px;
     background-color: #F6F4D2;
     border-left: 4px solid #D4A373;
+=======
+
+    padding: 9px 0;
+    border-bottom: 1px solid #E9EDC9;
+
+    font-size: 0.9rem;
+}
+
+.payment-total {
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 2px solid #D4A373;
+}
+
+.payment-total p {
+    display: flex;
+    justify-content: space-between;
+    margin: 9px 0;
+}
+
+.payment-grand-total {
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: #A44A3F;
+}
+
+/* ---------- DEMO WARNING ---------- */
+
+.demo-warning {
+    padding: 12px;
+    margin-bottom: 18px;
+
+    color: #6D6558;
+    background: #FAEDCD;
+
+    border-left: 4px solid #A44A3F;
+    border-radius: 4px;
+
+>>>>>>> Stashed changes
     font-size: 0.85rem;
     line-height: 1.5;
 }
 
+<<<<<<< Updated upstream
 .payment-form label {
     display: block;
     margin: 18px 0 7px;
@@ -140,10 +256,48 @@ body {
 
 .payment-input-row > div {
     min-width: 0;
+=======
+/* ---------- PAYMENT FORM ---------- */
+
+#payment-form label {
+    display: block;
+    margin: 13px 0 5px;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+#payment-form input {
+    width: 100%;
+    padding: 12px;
+
+    border: 1px solid #B8A68D;
+    border-radius: 5px;
+
+    background: #FEFAE0;
+    color: #2E2A25;
+
+    font: inherit;
+    font-size: 0.9rem;
+}
+
+#payment-form input:focus {
+    outline: 2px solid #A44A3F;
+    border-color: #A44A3F;
+}
+
+#payment-form input:invalid:not(:placeholder-shown) {
+    border-color: #A44A3F;
+    background: hsla(7, 42%, 95%, 1);
+}
+
+#payment-form input:valid:not(:placeholder-shown) {
+    border-color: #6D8B54;
+>>>>>>> Stashed changes
 }
 
 #pay-button {
     width: 100%;
+<<<<<<< Updated upstream
     padding: 15px;
     margin-top: 25px;
     background-color: #8B5E3C;
@@ -179,5 +333,65 @@ body {
 
     .payment-container {
         padding: 20px;
+=======
+    padding: 13px;
+    margin-top: 22px;
+
+    background: #A44A3F;
+    color: #FEFAE0;
+
+    border: 2px solid #A44A3F;
+    border-radius: 5px;
+
+    font-family: 'Playfair Display', Georgia, serif;
+    cursor: pointer;
+
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+#pay-button:hover {
+    background: #8B5E3C;
+    border-color: #8B5E3C;
+    transform: translateY(-2px);
+}
+
+#pay-button:focus {
+    outline: 3px solid #CCD5AE;
+    outline-offset: 3px;
+}
+
+#payment-message {
+    margin-top: 15px;
+    text-align: center;
+    color: #6D8B54;
+    font-weight: bold;
+}
+
+/* ---------- DISCLAIMER ---------- */
+
+.payment-disclaimer {
+    text-align: center;
+    color: #6D6558;
+    font-size: 0.75rem;
+    line-height: 1.6;
+    padding: 10px 15px 20px;
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 12px;
+    }
+
+    .payment-order-summary,
+    .payment-form-section {
+        padding: 17px;
+    }
+
+    .payment-heading h1 {
+        font-size: 2.2rem;
+>>>>>>> Stashed changes
     }
 }

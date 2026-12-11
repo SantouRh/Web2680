@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 /* =====================================
    LRC KITCHEN - ABOUT US
    MODERN CASUAL DESIGN
@@ -21,11 +22,30 @@
     overflow: hidden;
     background-color: var(--about-background);
     color: var(--about-dark);
+=======
+
+/* =========================================
+   LRC KITCHEN - ABOUT US PAGE
+   ========================================= */
+
+
+/* ---------- PAGE DEFAULTS ---------- */
+
+.about-page {
+    background-color: #FEFAE0;
+    color: #2E2A25;
+    font-family: 'Playfair Display', Georgia, serif;
+}
+
+.about-page * {
+    box-sizing: border-box;
+>>>>>>> Stashed changes
 }
 
 .about-page h1,
 .about-page h2,
 .about-page h3 {
+<<<<<<< Updated upstream
     font-family: var(--quesha-font);
     font-weight: normal;
     line-height: 1.2;
@@ -122,10 +142,190 @@
 }
 
 .about-story-content p:not(.about-subtitle) {
+=======
+    font-family: 'Quesha', 'Playfair Display', Georgia, serif;
+    font-weight: normal;
+    line-height: 1.15;
+}
+
+.about-page p {
+    line-height: 1.8;
+}
+
+.about-eyebrow {
+    color: #A44A3F;
+    font-size: 0.78rem;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+
+
+/* ---------- BUTTONS ---------- */
+
+.about-button {
+    display: inline-block;
+    padding: 13px 25px;
+
+    background-color: #A44A3F;
+    color: #FEFAE0;
+
+    border: 2px solid #A44A3F;
+    border-radius: 5px;
+
+    text-decoration: none;
+    font-family: 'Playfair Display', Georgia, serif;
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.about-button:hover {
+    background-color: #8B5E3C;
+    border-color: #8B5E3C;
+    transform: translateY(-3px);
+}
+
+.about-button:focus {
+    outline: 3px solid #CCD5AE;
+    outline-offset: 4px;
+}
+
+.about-button:active {
+    transform: translateY(0);
+}
+
+
+/* =========================================
+   HERO SECTION - BACKGROUND VIDEO
+   ========================================= */
+
+.about-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    min-height: 490px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 75px 9%;
+
+    color: #FEFAE0;
+    background-color: #2E2A25;
+}
+
+/* Background video */
+
+.about-hero-video {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Dark overlay over the video */
+
+.about-hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background: linear-gradient(
+        90deg,
+        rgba(30, 27, 23, 0.82),
+        rgba(30, 27, 23, 0.30)
+    );
+}
+
+/* Hero text */
+
+.about-hero-content {
+    position: relative;
+    max-width: 650px;
+}
+
+.about-hero .about-eyebrow {
+    color: #CCD5AE;
+}
+
+.about-hero h1 {
+    font-size: clamp(3rem, 6vw, 5.3rem);
+    margin: 0 0 20px;
+
+    text-shadow: 2px 3px 8px rgba(0, 0, 0, 0.45);
+}
+
+.about-hero-content > p:not(.about-eyebrow) {
+    max-width: 520px;
+    font-size: 1.05rem;
+    margin-bottom: 30px;
+}
+
+
+/* =========================================
+   OUR STORY
+   ========================================= */
+
+.about-story {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    align-items: center;
+    gap: 65px;
+
+    padding: 90px 10%;
+}
+
+.about-story-image img {
+    display: block;
+
+    width: 100%;
+    max-height: 430px;
+
+    object-fit: contain;
+
+    background-color: #FAEDCD;
+
+    border-radius: 12px;
+    padding: 20px;
+
+    opacity: 0.92;
+
+    box-shadow: 0 12px 30px rgba(46, 42, 37, 0.14);
+
+    transition:
+        transform 0.4s ease,
+        opacity 0.4s ease;
+}
+
+.about-story-image img:hover {
+    transform: scale(1.025);
+    opacity: 1;
+}
+
+.about-story-content h2 {
+    font-size: clamp(2.3rem, 4vw, 3.5rem);
+    margin: 0 0 22px;
+}
+
+.about-story-content p {
+    color: #6D6558;
+>>>>>>> Stashed changes
     margin-bottom: 16px;
 }
 
 
+<<<<<<< Updated upstream
 /* OUR PHILOSOPHY */
 
 .about-philosophy {
@@ -170,10 +370,70 @@
     font-size: 32px;
     color: var(--about-brown);
     margin-bottom: 15px;
+=======
+/* =========================================
+   OUR VALUES
+   ========================================= */
+
+.about-philosophy {
+    padding: 85px 9%;
+    background-color: #E9EDC9;
+}
+
+.about-section-heading {
+    max-width: 650px;
+
+    text-align: center;
+
+    margin: 0 auto 45px;
+}
+
+.about-section-heading h2 {
+    font-size: clamp(2.3rem, 4vw, 3.4rem);
+    margin: 0 0 12px;
+}
+
+.about-section-heading > p:last-child {
+    color: #6D6558;
+}
+
+.about-values {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.about-value-card {
+    padding: 35px 28px;
+
+    background-color: #FEFAE0;
+
+    border: 1px solid rgba(139, 94, 60, 0.18);
+    border-radius: 10px;
+
+    box-shadow: 0 7px 20px rgba(46, 42, 37, 0.07);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.about-value-card:hover {
+    transform: translateY(-7px);
+
+    box-shadow: 0 13px 26px rgba(46, 42, 37, 0.13);
+}
+
+.about-value-number {
+    color: #A44A3F;
+    font-size: 1rem;
+    letter-spacing: 2px;
+>>>>>>> Stashed changes
 }
 
 .about-value-card h3 {
     font-size: 1.9rem;
+<<<<<<< Updated upstream
     margin: 10px 0;
 }
 
@@ -298,12 +558,221 @@
 
     .about-story-image img {
         height: 300px;
+=======
+    margin: 15px 0 12px;
+}
+
+.about-value-card p {
+    color: #6D6558;
+    font-size: 0.95rem;
+}
+
+
+/* =========================================
+   FOOD GALLERY
+   ========================================= */
+
+.about-gallery {
+    padding: 90px 9%;
+}
+
+.about-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.about-gallery-item {
+    position: relative;
+
+    display: block;
+
+    min-height: 260px;
+
+    overflow: hidden;
+
+    border-radius: 10px;
+    background-color: #FAEDCD;
+
+    box-shadow: 0 8px 22px rgba(46, 42, 37, 0.12);
+
+    text-decoration: none;
+}
+
+.about-gallery-item img {
+    display: block;
+
+    width: 100%;
+    height: 280px;
+
+    object-fit: contain;
+    padding: 15px;
+
+    opacity: 0.88;
+
+    transition:
+        transform 0.4s ease,
+        opacity 0.4s ease;
+}
+
+.about-gallery-item:hover img {
+    transform: scale(1.06);
+    opacity: 1;
+}
+
+.about-gallery-item span {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+
+    padding: 17px 12px;
+
+    text-align: center;
+
+    color: #FEFAE0;
+    background-color: rgba(46, 42, 37, 0.82);
+
+    font-size: 1.05rem;
+
+    transition: background-color 0.3s ease;
+}
+
+.about-gallery-item:hover span {
+    background-color: rgba(164, 74, 63, 0.94);
+}
+
+.about-gallery-item:focus {
+    outline: 3px solid #A44A3F;
+    outline-offset: 4px;
+}
+
+
+/* =========================================
+   THE LRC EXPERIENCE
+   ========================================= */
+
+.about-experience {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+
+    align-items: center;
+    gap: 45px;
+
+    padding: 85px 10%;
+
+    background-color: #FAEDCD;
+}
+
+.about-experience-content h2 {
+    font-size: clamp(2.3rem, 4vw, 3.5rem);
+    margin: 0 0 18px;
+}
+
+.about-experience-content p:not(.about-eyebrow) {
+    color: #6D6558;
+    margin-bottom: 25px;
+}
+
+.about-experience-note {
+    padding: 35px;
+
+    background-color: #CCD5AE;
+
+    border-left: 5px solid #A44A3F;
+    border-radius: 7px;
+
+    box-shadow: 0 8px 20px rgba(46, 42, 37, 0.1);
+}
+
+.about-experience-note h3 {
+    font-size: 2rem;
+    margin: 0 0 12px;
+}
+
+.about-experience-note p {
+    color: #6D6558;
+}
+
+
+/* =========================================
+   CLOSING PROMOTION
+   ========================================= */
+
+.about-cta {
+    padding: 75px 20px;
+
+    text-align: center;
+
+    background-color: #A44A3F;
+    color: #FEFAE0;
+}
+
+.about-cta .about-eyebrow {
+    color: #CCD5AE;
+}
+
+.about-cta h2 {
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    margin: 0 0 12px;
+
+    text-shadow: 1px 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.about-cta p:not(.about-eyebrow) {
+    margin-bottom: 25px;
+}
+
+.about-button-light {
+    background-color: #FEFAE0;
+    color: #A44A3F;
+    border-color: #FEFAE0;
+}
+
+.about-button-light:hover {
+    background-color: #CCD5AE;
+    border-color: #CCD5AE;
+    color: #2E2A25;
+}
+
+
+/* =========================================
+   LAST UPDATED DATE
+   ========================================= */
+
+.about-updated {
+    text-align: center;
+
+    padding: 15px;
+    margin: 0;
+
+    color: #6D6558;
+    background-color: #FEFAE0;
+
+    font-size: 0.8rem;
+}
+
+
+/* =========================================
+   TABLET RESPONSIVENESS
+   ========================================= */
+
+@media (max-width: 850px) {
+
+    .about-story,
+    .about-experience {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        padding: 65px 7%;
+>>>>>>> Stashed changes
     }
 
     .about-values {
         grid-template-columns: 1fr;
     }
 
+<<<<<<< Updated upstream
     .about-chef {
         grid-template-columns: 1fr;
         gap: 25px;
@@ -360,3 +829,61 @@
     }
 }
 
+=======
+    .about-gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-hero {
+        min-height: 420px;
+        padding: 65px 7%;
+    }
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+   ========================================= */
+
+@media (max-width: 550px) {
+
+    .about-hero {
+        min-height: 390px;
+        padding: 50px 7%;
+    }
+
+    .about-hero h1 {
+        font-size: 2.8rem;
+    }
+
+    .about-story,
+    .about-gallery,
+    .about-philosophy {
+        padding: 55px 6%;
+    }
+
+    .about-gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-gallery-item {
+        min-height: 230px;
+    }
+
+    .about-gallery-item img {
+        height: 250px;
+    }
+
+    .about-experience {
+        padding: 55px 6%;
+    }
+
+    .about-experience-note {
+        padding: 25px;
+    }
+
+    .about-cta {
+        padding: 55px 20px;
+    }
+}
+>>>>>>> Stashed changes
