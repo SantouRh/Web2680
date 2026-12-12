@@ -1,0 +1,348 @@
+
+/* =========================================
+   LRC KITCHEN - PAYMENT PAGE
+   ========================================= */
+
+.payment-page {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 25px 22px 35px;
+    color: var(--color-text);
+    background-color: var(--cornsilk);
+}
+
+.payment-page h1,
+.payment-page h2,
+.payment-page h3 {
+    font-family: var(--quesha-font);
+    color: var(--color-text);
+}
+
+.payment-page p,
+.payment-page span,
+.payment-page label,
+.payment-page input,
+.payment-page button,
+.payment-page strong {
+    font-family: var(--playfair-font);
+}
+
+.payment-eyebrow {
+    color: var(--reddish-brown);
+    font-size: 0.75rem;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+}
+
+
+/* =========================================
+   PAYMENT HEADING
+   ========================================= */
+
+.payment-heading {
+    text-align: center;
+    padding: 15px 10px 25px;
+}
+
+.payment-heading h1 {
+    font-size: clamp(2.2rem, 5vw, 3rem);
+    margin: 8px 0 12px;
+}
+
+.payment-heading > p:last-child {
+    color: var(--muted);
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+
+/* =========================================
+   ORDER SUMMARY
+   ========================================= */
+
+.payment-order-summary {
+    padding: 23px;
+    margin-bottom: 25px;
+    background-color: var(--beige);
+    border-radius: 8px;
+    box-shadow: 0 3px 12px rgba(46, 42, 37, 0.08);
+}
+
+.payment-order-summary h2,
+.payment-form-section h2 {
+    font-size: 2rem;
+    margin: 0 0 18px;
+}
+
+.payment-customer-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--light-bronze);
+}
+
+.payment-customer-details div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.payment-customer-details span {
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+.payment-customer-details strong {
+    font-size: 0.95rem;
+    overflow-wrap: anywhere;
+}
+
+.payment-items-section {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--light-bronze);
+}
+
+.payment-items-section h3 {
+    font-size: 1.5rem;
+    margin: 0 0 12px;
+}
+
+#payment-items > p {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.payment-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 0;
+    font-size: 0.9rem;
+}
+
+.payment-item span:first-child {
+    overflow-wrap: anywhere;
+}
+
+.payment-item span:last-child {
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.payment-totals {
+    padding-top: 12px;
+}
+
+.payment-total-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 12px 0;
+    font-size: 0.95rem;
+}
+
+.payment-grand-total {
+    padding-top: 15px;
+    margin-top: 15px;
+    border-top: 2px solid var(--light-bronze);
+    font-size: 1.15rem;
+}
+
+.payment-grand-total strong:last-child {
+    color: var(--reddish-brown);
+}
+
+
+/* =========================================
+   PAYMENT FORM SECTION
+   ========================================= */
+
+.payment-form-section {
+    padding: 25px;
+    background-color: var(--surface);
+    border: 1px solid var(--papaya-whip);
+    border-radius: 8px;
+    box-shadow: 0 3px 12px rgba(46, 42, 37, 0.07);
+}
+
+.payment-instruction {
+    color: var(--muted);
+    line-height: 1.6;
+    font-size: 0.9rem;
+    margin-top: -8px;
+    margin-bottom: 20px;
+}
+
+
+/* =========================================
+   DEMONSTRATION WARNING
+   ========================================= */
+
+.demo-warning {
+    padding: 15px;
+    margin-bottom: 22px;
+    background-color: var(--papaya-whip);
+    border-left: 4px solid var(--reddish-brown);
+    border-radius: 4px;
+}
+
+.demo-warning strong {
+    display: block;
+    color: var(--reddish-brown);
+    margin-bottom: 6px;
+}
+
+.demo-warning p {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   FORM FIELDS
+   ========================================= */
+
+.payment-form-group {
+    margin-bottom: 17px;
+    min-width: 0;
+}
+
+.payment-form-group label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.payment-form-group input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #c6b99e;
+    border-radius: 4px;
+    background-color: var(--cornsilk);
+    color: var(--color-text);
+    font-size: 0.95rem;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.payment-form-group input::placeholder {
+    color: #938878;
+    opacity: 1;
+}
+
+.payment-form-group input:focus {
+    outline: none;
+    border-color: var(--reddish-brown);
+    box-shadow: 0 0 0 3px rgba(164, 74, 63, 0.15);
+}
+
+.payment-form-group input:invalid:not(:placeholder-shown) {
+    border-color: var(--reddish-brown);
+}
+
+.payment-card-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+
+/* =========================================
+   PAYMENT BUTTON
+   ========================================= */
+
+.pay-button {
+    display: block;
+    width: 100%;
+    padding: 14px 18px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 4px;
+    background-color: var(--reddish-brown);
+    color: var(--cornsilk);
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease,
+                transform 0.3s ease;
+}
+
+.pay-button:hover {
+    background-color: var(--light-brown);
+    transform: translateY(-2px);
+}
+
+.pay-button:focus {
+    outline: 3px solid var(--light-bronze);
+    outline-offset: 3px;
+}
+
+.pay-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* =========================================
+   PAYMENT MESSAGE
+   ========================================= */
+
+.payment-message {
+    min-height: 22px;
+    margin: 12px 0;
+    color: var(--reddish-brown);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.payment-disclaimer {
+    margin: 20px 0 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.78rem;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+
+@media (max-width: 550px) {
+
+    .payment-page {
+        padding: 18px 14px 25px;
+    }
+
+    .payment-order-summary,
+    .payment-form-section {
+        padding: 18px;
+    }
+
+    .payment-customer-details {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .payment-card-row {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .payment-heading h1 {
+        font-size: 2.3rem;
+    }
+
+    .payment-total-row {
+        font-size: 0.88rem;
+    }
+
+}

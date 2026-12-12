@@ -1,0 +1,479 @@
+
+/* =========================================
+   LRC KITCHEN - ABOUT PAGE STYLES
+========================================= */
+
+/* General Page */
+.about-page {
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--cornsilk);
+    color: var(--color-text);
+}
+
+.about-page h1,
+.about-page h2,
+.about-page h3,
+.about-page h4 {
+    font-family: var(--quesha-font);
+}
+
+.about-page p {
+    font-family: var(--playfair-font);
+    line-height: 1.8;
+}
+
+.about-eyebrow {
+    color: var(--reddish-brown);
+    font-family: var(--quesha-font);
+    font-size: 1rem;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.about-hero {
+    position: relative;
+    min-height: 600px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    background-color: var(--light-brown);
+}
+
+.about-hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+.about-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        rgba(0, 0, 0, 0.35),
+        rgba(0, 0, 0, 0.68)
+    );
+    z-index: 1;
+}
+
+.about-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 850px;
+    padding: 60px 25px;
+    color: var(--cornsilk);
+}
+
+.about-hero-content .about-eyebrow {
+    color: var(--green-tea);
+}
+
+.about-hero-content h1 {
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    line-height: 1.15;
+    margin: 15px 0 25px;
+    text-shadow: 2px 3px 8px rgba(0, 0, 0, 0.4);
+}
+
+.about-hero-content p {
+    font-size: 1.15rem;
+    max-width: 650px;
+    margin: 0 auto 30px;
+}
+
+
+/* Buttons */
+
+.about-button {
+    display: inline-block;
+    background-color: var(--reddish-brown);
+    color: var(--cornsilk);
+    text-decoration: none;
+    padding: 14px 30px;
+    border: 2px solid var(--reddish-brown);
+    border-radius: 30px;
+    font-family: var(--quesha-font);
+    font-size: 1.1rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.about-button:hover {
+    background-color: var(--light-brown);
+    border-color: var(--light-brown);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+.about-button:focus {
+    outline: 3px solid var(--light-bronze);
+    outline-offset: 4px;
+}
+
+
+/* =========================================
+   OUR STORY SECTION
+========================================= */
+
+.about-story {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 65px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 100px 7%;
+}
+
+.about-story-image {
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 10px 10px 0 var(--green-tea);
+}
+
+.about-story-image img {
+    display: block;
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.about-story-image img:hover {
+    transform: scale(1.05);
+}
+
+.about-story-content h2 {
+    color: var(--reddish-brown);
+    font-size: 3rem;
+    margin: 10px 0 25px;
+}
+
+.about-story-content p {
+    margin-bottom: 20px;
+    font-size: 1rem;
+}
+
+.about-story-content .about-button {
+    margin-top: 10px;
+}
+
+
+/* =========================================
+   PHILOSOPHY / VALUES SECTION
+========================================= */
+
+.about-philosophy {
+    background-color: var(--beige);
+    padding: 90px 7%;
+    text-align: center;
+}
+
+.about-section-heading {
+    max-width: 700px;
+    margin: 0 auto 50px;
+    text-align: center;
+}
+
+.about-section-heading h2 {
+    color: var(--reddish-brown);
+    font-size: 3rem;
+    margin: 10px 0 15px;
+}
+
+.about-section-heading > p:last-child {
+    color: var(--muted);
+}
+
+.about-values {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+.about-value-card {
+    background-color: var(--cornsilk);
+    padding: 40px 30px;
+    border-radius: 12px;
+    border: 1px solid var(--papaya-whip);
+    box-shadow: 0 5px 15px rgba(46, 42, 37, 0.07);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.about-value-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(46, 42, 37, 0.13);
+}
+
+.about-value-number {
+    display: block;
+    color: var(--light-bronze);
+    font-family: var(--quesha-font);
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.about-value-card h3 {
+    color: var(--reddish-brown);
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+}
+
+.about-value-card p {
+    font-size: 0.95rem;
+    color: var(--muted);
+}
+
+
+/* =========================================
+   FOOD GALLERY
+========================================= */
+
+.about-gallery {
+    padding: 100px 7%;
+    background-color: var(--cornsilk);
+}
+
+.about-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+.about-gallery-item {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 12px;
+    background-color: var(--papaya-whip);
+    box-shadow: 0 6px 18px rgba(46, 42, 37, 0.12);
+}
+
+.about-gallery-item img {
+    display: block;
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    opacity: 0.92;
+    transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.about-gallery-item:hover img {
+    transform: scale(1.06);
+    opacity: 1;
+}
+
+.about-gallery-item figcaption {
+    padding: 18px;
+    text-align: center;
+    color: var(--reddish-brown);
+    font-family: var(--quesha-font);
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+
+/* =========================================
+   DINING EXPERIENCE SECTION
+========================================= */
+
+.about-experience {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+    padding: 90px 10%;
+    background-color: var(--papaya-whip);
+}
+
+.about-experience-content {
+    flex: 1;
+    max-width: 650px;
+}
+
+.about-experience-content h2 {
+    color: var(--reddish-brown);
+    font-size: 3rem;
+    margin: 10px 0 20px;
+}
+
+.about-experience-note {
+    flex: 0 1 350px;
+    padding: 35px;
+    background-color: var(--cornsilk);
+    border-left: 5px solid var(--reddish-brown);
+    border-radius: 8px;
+    box-shadow: 0 6px 18px rgba(46, 42, 37, 0.1);
+}
+
+.about-experience-note h3 {
+    color: var(--reddish-brown);
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.about-experience-note p {
+    color: var(--muted);
+}
+
+
+/* =========================================
+   CALL TO ACTION
+========================================= */
+
+.about-cta {
+    text-align: center;
+    padding: 90px 25px;
+    background-color: var(--reddish-brown);
+    color: var(--cornsilk);
+}
+
+.about-cta .about-eyebrow {
+    color: var(--green-tea);
+}
+
+.about-cta h2 {
+    font-size: 3.5rem;
+    margin: 10px 0 20px;
+}
+
+.about-cta p {
+    margin-bottom: 30px;
+}
+
+.about-button-light {
+    background-color: var(--cornsilk);
+    color: var(--reddish-brown);
+    border-color: var(--cornsilk);
+}
+
+.about-button-light:hover {
+    background-color: var(--green-tea);
+    border-color: var(--green-tea);
+    color: var(--color-text);
+}
+
+
+/* =========================================
+   LAST UPDATED
+========================================= */
+
+.about-updated {
+    text-align: center;
+    padding: 20px;
+    margin: 0;
+    background-color: var(--cornsilk);
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media screen and (max-width: 850px) {
+
+    .about-story {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 70px 7%;
+    }
+
+    .about-story-image img {
+        height: 350px;
+    }
+
+    .about-values {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-experience {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 35px;
+    }
+
+    .about-experience-note {
+        flex-basis: auto;
+    }
+
+}
+
+
+@media screen and (max-width: 600px) {
+
+    .about-hero {
+        min-height: 500px;
+    }
+
+    .about-hero-content {
+        padding: 45px 20px;
+    }
+
+    .about-hero-content h1 {
+        font-size: 2.7rem;
+    }
+
+    .about-hero-content p {
+        font-size: 1rem;
+    }
+
+    .about-story {
+        padding: 60px 6%;
+    }
+
+    .about-story-content h2,
+    .about-section-heading h2,
+    .about-experience-content h2 {
+        font-size: 2.4rem;
+    }
+
+    .about-values {
+        grid-template-columns: 1fr;
+    }
+
+    .about-philosophy,
+    .about-gallery {
+        padding: 65px 6%;
+    }
+
+    .about-gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-gallery-item img {
+        height: 260px;
+    }
+
+    .about-experience {
+        padding: 65px 7%;
+    }
+
+    .about-cta {
+        padding: 65px 20px;
+    }
+
+    .about-cta h2 {
+        font-size: 2.6rem;
+    }
+
+}

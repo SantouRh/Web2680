@@ -1,0 +1,823 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Order delicious freshly prepared meals online from LRC Kitchen.">
+    <meta name="author" content="LRC Kitchen">
+
+    <title>Order Online | LRC Kitchen</title>
+
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/Order_Style.css">
+</head>
+
+<body>
+
+    <!-- Shared Header -->
+    <div data-include="header"></div>
+
+    <main class="order-page">
+
+        <!-- Hero Section -->
+        <section class="order-hero">
+            <div class="order-hero-content">
+                <p class="order-eyebrow">FRESHLY MADE, JUST FOR YOU</p>
+
+                <h1>Order Online</h1>
+
+                <p>
+                    Your LRC Kitchen favourites are just a few clicks away.
+                    Fresh ingredients, delicious flavours and meals made with care.
+                </p>
+
+                <a href="#menu" class="order-button">
+                    Explore Our Menu
+                </a>
+            </div>
+        </section>
+
+
+        <!-- Introduction -->
+        <section class="order-intro">
+            <p class="order-eyebrow">MADE FRESH. SERVED WITH CARE.</p>
+
+            <h2>Something Delicious Is Waiting</h2>
+
+            <p>
+                Whether you're craving a juicy burger, comforting pasta,
+                crispy sides or something sweet, we have something for you.
+                Browse our menu and build your perfect order.
+            </p>
+        </section>
+
+
+        <!-- Promotions -->
+        <section class="order-promotions">
+
+            <div class="order-section-heading">
+                <p class="order-eyebrow">A LITTLE SOMETHING EXTRA</p>
+                <h2>Special Offers</h2>
+            </div>
+
+            <div class="promotion-grid">
+
+                <article class="promotion-card">
+                    <img
+                        src="../../assets/img/burgers/burger.png"
+                        alt="Freshly prepared burger"
+                    >
+
+                    <div class="promotion-content">
+                        <span class="promotion-label">FIRST ORDER</span>
+                        <h3>15% Off Your First Order</h3>
+
+                        <p>
+                            Enjoy a little something extra on your first
+                            online order.
+                        </p>
+
+                        <strong>Use code: WELCOME15</strong>
+                    </div>
+                </article>
+
+
+                <article class="promotion-card">
+                    <img
+                        src="../../assets/img/desserts/cake.png"
+                        alt="Chocolate cake dessert"
+                    >
+
+                    <div class="promotion-content">
+                        <span class="promotion-label">SWEET DEAL</span>
+                        <h3>Buy One, Get One Free</h3>
+
+                        <p>
+                            Order two of the same dessert and enjoy
+                            one on us.
+                        </p>
+
+                        <strong>BOGO Dessert Offer</strong>
+                    </div>
+                </article>
+
+
+                <article class="promotion-card">
+                    <img
+                        src="../../assets/img/sides/Crispy-Fries.png"
+                        alt="Crispy golden fries"
+                    >
+
+                    <div class="promotion-content">
+                        <span class="promotion-label">MORE TO ENJOY</span>
+                        <h3>Free Side With Your Order</h3>
+
+                        <p>
+                            Get one free side when your order reaches
+                            $40 before discounts.
+                        </p>
+
+                        <strong>On orders of $40 or more</strong>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+
+        <!-- Menu and Shopping Cart -->
+        <section class="order-layout" id="menu">
+
+            <!-- Menu -->
+            <div class="order-menu">
+
+                <div class="order-section-heading">
+                    <p class="order-eyebrow">EXPLORE OUR SELECTION</p>
+                    <h2>Our Menu</h2>
+                    <p>Choose your favourites and add them to your cart.</p>
+                </div>
+
+
+                <!-- Burgers -->
+                <section class="menu-category">
+                    <h3>Burgers</h3>
+
+                    <div class="product-grid">
+
+                        <article class="product-card">
+                            <img
+                                src="../../assets/img/burgers/burger.png"
+                                alt="Classic beef burger"
+                            >
+
+                            <div class="product-info">
+                                <h4>Classic Beef Burger</h4>
+                                <p>
+                                    A juicy beef patty with fresh lettuce,
+                                    tomato and our signature sauce.
+                                </p>
+
+                                <div class="product-bottom">
+                                    <strong>$16.00</strong>
+
+                                    <button
+                                        type="button"
+                                        class="add-to-cart"
+                                        data-id="classic-burger"
+                                        data-name="Classic Beef Burger"
+                                        data-price="16"
+                                        data-category="burger"
+                                    >
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+
+
+                        <article class="product-card">
+                            <img
+                                src="../../assets/img/burgers/119203-hamburger.png"
+                                alt="Crispy chicken burger"
+                            >
+
+                            <div class="product-info">
+                                <h4>Crispy Chicken Burger</h4>
+                                <p>
+                                    Crispy chicken with fresh toppings
+                                    and a creamy house sauce.
+                                </p>
+
+                                <div class="product-bottom">
+                                    <strong>$17.50</strong>
+
+                                    <button
+                                        type="button"
+                                        class="add-to-cart"
+                                        data-id="chicken-burger"
+                                        data-name="Crispy Chicken Burger"
+                                        data-price="17.50"
+                                        data-category="burger"
+                                    >
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+
+
+                        <article class="product-card">
+                            <img
+                                src="../../assets/img/burgers/veganBurger.png"
+                                alt="Vegan burger"
+                            >
+
+                            <div class="product-info">
+                                <h4>Garden Vegan Burger</h4>
+                                <p>
+                                    A delicious plant-based burger
+                                    served with fresh vegetables.
+                                </p>
+
+                                <div class="product-bottom">
+                                    <strong>$17.00</strong>
+
+                                    <button
+                                        type="button"
+                                        class="add-to-cart"
+                                        data-id="vegan-burger"
+                                        data-name="Garden Vegan Burger"
+                                        data-price="17"
+                                        data-category="burger"
+                                    >
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+
+                    </div>
+                </section>
+
+
+                <!-- Pasta -->
+                <section class="menu-category">
+                    <h3>Pasta</h3>
+
+                    <div class="product-grid">
+
+                        <article class="product-card">
+                            <img
+                                src="../../assets/img/pasta/alf-pasta.png"
+                                alt="Creamy Alfredo pasta"
+                            >
+
+                            <div class="product-info">
+                                <h4>Creamy Alfredo Pasta</h4>
+                                <p>
+                                    Pasta tossed in a rich and creamy
+                                    Alfredo sauce.
+                                </p>
+
+                                <div class="product-bottom">
+                                    <strong>$18.00</strong>
+
+                                    <button
+                                        type="button"
+                                        class="add-to-cart"
+                                        data-id="alfredo-pasta"
+                                        data-name="Creamy Alfredo Pasta"
+                                        data-price="18"
+                                        data-category="pasta"
+                                    >
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+
+
+                        <article class="product-card">
+                            <img
+                                src="../../assets/img/pasta/shrimpPasta.webp"
+                                alt="Shrimp pasta"
+                            >
+
+                            <div class="product-info">
+                                <h4>Shrimp Pasta</h4>
+                                <p>
+                                    Tender shrimp served with pasta
+                                    and a flavourful sauce.
+                                </p>
+
+                                <div class="product-bottom">
+                                    <strong>$20.00</strong>
+
+                                    <button
+                                        type="button"
+                                        class="add-to-cart"
+                                        data-id="shrimp-pasta"
+                                        data-name="Shrimp Pasta"
+                                        data-price="20"
+                                        data-category="pasta"
+                                    >
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+
+                    </div>
+                </section>
+
+
+                <!-- Sides -->
+                <section class="menu-category">
+                    <h3>Sides</h3>
+
+                    <div class="product-grid">
+
+                        <article class="product-card">
+                            <img
+                                src="../../assets/img/sides/Crispy-Fries.png"
+                                alt="Crispy golden fries"
+                            >
+
+                            <div class="product-info">
+                                <h4>Classic Fries</h4>
+                                <p>
+                                    Golden, crispy fries seasoned
+                                    to perfection.
+                                </p>
+
+                                <div class="product-bottom">
+                                    <strong>$6.00</strong>
+
+                                    <button
+                                        type="button"
+                                        class="add-to-cart"
+                                        data-id="classic-fries"
+                                        data-name="Classic Fries"
+                                        data-price="6"
+                                        data-category="side"
+                                    >
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+
+
+                        <article class="product-card">
+                            <img
+                                src="../../assets/img/sides/Garlic-Bread-with-Cheese.png"
+                                alt="Cheesy garlic bread"
+                            >
+
+                            <div class="product-info">
+                                <h4>Cheesy Garlic Bread</h4>
+                                <p>
+                                    Warm garlic bread topped with
+                                    melted cheese.
+                                </p>
+
+                                <div class="product-bottom">
+                                    <strong>$8.00</strong>
+
+                                    <button
+                                        type="button"
+                                        class="add-to-cart"
+                                        data-id="garlic-bread"
+                                        data-name="Cheesy Garlic Bread"
+                                        data-price="8"
+                                        data-category="side"
+                                    >
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+
+                    </div>
+                </section>
+
+
+                <!-- Desserts -->
+                <section class="menu-category">
+                    <h3>Desserts</h3>
+
+                    <div class="product-grid">
+
+                        <article class="product-card">
+                            <img
+                                src="../../assets/img/desserts/cake.png"
+                                alt="Chocolate cake"
+                            >
+
+                            <div class="product-info">
+                                <h4>Chocolate Cake</h4>
+                                <p>
+                                    A rich chocolate dessert
+                                    for a sweet finish.
+                                </p>
+
+                                <div class="product-bottom">
+                                    <strong>$7.00</strong>
+
+                                    <button
+                                        type="button"
+                                        class="add-to-cart"
+                                        data-id="chocolate-cake"
+                                        data-name="Chocolate Cake"
+                                        data-price="7"
+                                        data-category="dessert"
+                                    >
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+
+
+                        <article class="product-card">
+                            <img
+                                src="../../assets/img/desserts/apple_pie.webp"
+                                alt="Fresh apple pie"
+                            >
+
+                            <div class="product-info">
+                                <h4>Apple Pie</h4>
+                                <p>
+                                    A comforting classic with
+                                    a delicious apple filling.
+                                </p>
+
+                                <div class="product-bottom">
+                                    <strong>$7.50</strong>
+
+                                    <button
+                                        type="button"
+                                        class="add-to-cart"
+                                        data-id="apple-pie"
+                                        data-name="Apple Pie"
+                                        data-price="7.50"
+                                        data-category="dessert"
+                                    >
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+
+                    </div>
+                </section>
+
+
+                <!-- Drinks -->
+                <section class="menu-category">
+                    <h3>Drinks</h3>
+
+                    <div class="product-grid">
+
+                        <article class="product-card">
+                            <img
+                                src="../../assets/img/drinks/lemonade.webp"
+                                alt="Fresh lemonade"
+                            >
+
+                            <div class="product-info">
+                                <h4>Fresh Lemonade</h4>
+                                <p>
+                                    Refreshing lemonade made
+                                    for any occasion.
+                                </p>
+
+                                <div class="product-bottom">
+                                    <strong>$4.00</strong>
+
+                                    <button
+                                        type="button"
+                                        class="add-to-cart"
+                                        data-id="lemonade"
+                                        data-name="Fresh Lemonade"
+                                        data-price="4"
+                                        data-category="drink"
+                                    >
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+
+
+                        <article class="product-card">
+                            <img
+                                src="../../assets/img/drinks/Soft-Drinks.png"
+                                alt="Assorted soft drinks"
+                            >
+
+                            <div class="product-info">
+                                <h4>Soft Drink</h4>
+                                <p>
+                                    A refreshing chilled drink
+                                    to go with your meal.
+                                </p>
+
+                                <div class="product-bottom">
+                                    <strong>$3.00</strong>
+
+                                    <button
+                                        type="button"
+                                        class="add-to-cart"
+                                        data-id="soft-drink"
+                                        data-name="Soft Drink"
+                                        data-price="3"
+                                        data-category="drink"
+                                    >
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+
+                    </div>
+                </section>
+
+            </div>
+
+
+            <!-- Shopping Cart and Checkout -->
+            <aside class="order-sidebar">
+
+                <div class="cart-container">
+
+                    <h2>Your Order</h2>
+
+                    <div id="cart-empty" class="cart-empty">
+                        <p>Your cart is currently empty.</p>
+                        <p>Add something delicious from our menu!</p>
+                    </div>
+
+                    <div id="cart-items" class="cart-items"></div>
+
+
+                    <!-- Promo Code -->
+                    <div class="promo-section">
+                        <label for="promo-code">Promotional Code</label>
+
+                        <div class="promo-input-group">
+                            <input
+                                type="text"
+                                id="promo-code"
+                                placeholder="Enter promo code"
+                            >
+
+                            <button type="button" id="apply-promo">
+                                Apply
+                            </button>
+                        </div>
+
+                        <p id="promo-message" aria-live="polite"></p>
+                    </div>
+
+
+                    <!-- Order Totals -->
+                    <div class="cart-summary">
+
+                        <div class="summary-row">
+                            <span>Subtotal</span>
+                            <span id="cart-subtotal">$0.00</span>
+                        </div>
+
+                        <div
+                            class="summary-row discount-row"
+                            id="discount-row"
+                            hidden
+                        >
+                            <span>Discount</span>
+                            <span id="cart-discount">-$0.00</span>
+                        </div>
+
+                        <div class="summary-row">
+                            <span>Tax (5%)</span>
+                            <span id="cart-tax">$0.00</span>
+                        </div>
+
+                        <div class="summary-row total-row">
+                            <strong>Total</strong>
+                            <strong id="cart-total">$0.00</strong>
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        id="clear-cart"
+                        class="clear-cart-button"
+                    >
+                        Clear Cart
+                    </button>
+
+
+                    <!-- Checkout Form -->
+                    <form id="checkout-form" class="checkout-form">
+
+                        <h3>Checkout Details</h3>
+
+                        <div class="form-group">
+                            <label for="customer-name">Full Name</label>
+
+                            <input
+                                type="text"
+                                id="customer-name"
+                                name="customer-name"
+                                placeholder="Enter your full name"
+                                required
+                            >
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="customer-email">Email Address</label>
+
+                            <input
+                                type="email"
+                                id="customer-email"
+                                name="customer-email"
+                                placeholder="Enter your email"
+                                required
+                            >
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="customer-phone">Phone Number</label>
+
+                            <input
+                                type="tel"
+                                id="customer-phone"
+                                name="customer-phone"
+                                placeholder="Enter your phone number"
+                                required
+                            >
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="order-type">Order Type</label>
+
+                            <select
+                                id="order-type"
+                                name="order-type"
+                                required
+                            >
+                                <option value="">Select an option</option>
+                                <option value="Pickup">Pickup</option>
+                                <option value="Delivery">Delivery</option>
+                                <option value="Dine-in">Dine-in</option>
+                            </select>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="pickup-date">Preferred Date</label>
+
+                            <input
+                                type="date"
+                                id="pickup-date"
+                                name="pickup-date"
+                                required
+                            >
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="pickup-time">Preferred Time</label>
+
+                            <input
+                                type="time"
+                                id="pickup-time"
+                                name="pickup-time"
+                                required
+                            >
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="order-notes">
+                                Special Instructions
+                            </label>
+
+                            <textarea
+                                id="order-notes"
+                                name="order-notes"
+                                rows="3"
+                                placeholder="Any special requests?"
+                            ></textarea>
+                        </div>
+
+
+                        <p
+                            id="checkout-message"
+                            class="checkout-message"
+                            aria-live="polite"
+                        ></p>
+
+
+                        <button type="submit" class="checkout-button">
+                            Proceed to Payment
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </aside>
+
+        </section>
+
+
+        <!-- Payment Popup -->
+        <dialog id="payment-dialog" class="payment-dialog">
+
+            <div class="payment-dialog-header">
+                <h2>Complete Your Order</h2>
+
+                <button
+                    type="button"
+                    id="close-payment"
+                    class="close-payment"
+                    aria-label="Close payment window"
+                >
+                    &times;
+                </button>
+            </div>
+
+            <iframe
+                id="payment-frame"
+                src="payment.html"
+                title="LRC Kitchen payment form"
+            ></iframe>
+
+        </dialog>
+
+
+        <!-- Order Confirmation -->
+        <section
+            id="order-confirmation"
+            class="order-confirmation"
+            hidden
+        >
+
+            <div class="confirmation-content">
+
+                <div class="confirmation-icon">
+                    &#10003;
+                </div>
+
+                <p class="order-eyebrow">THANK YOU FOR CHOOSING US</p>
+
+                <h2>Thank You for Your Order!</h2>
+
+                <p id="confirmation-message">
+                    Your order has been confirmed.
+                </p>
+
+
+                <div class="confirmation-details">
+
+                    <h3>Order Summary</h3>
+
+                    <div id="confirmation-items"></div>
+
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span id="confirmation-subtotal">$0.00</span>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Discount</span>
+                        <span id="confirmation-discount">$0.00</span>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Tax</span>
+                        <span id="confirmation-tax">$0.00</span>
+                    </div>
+
+                    <div class="summary-row total-row">
+                        <strong>Total Paid</strong>
+                        <strong id="confirmation-total">$0.00</strong>
+                    </div>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    id="continue-shopping"
+                    class="checkout-button"
+                >
+                    Continue Shopping
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Shared Footer -->
+    <div data-include="footer"></div>
+
+
+    <!-- JavaScript -->
+    <script src="../../assets/js/common.js"></script>
+    <script src="../../assets/js/order.js"></script>
+
+</body>
+</html>
