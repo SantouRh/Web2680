@@ -1,0 +1,508 @@
+/* =====================================
+   RESERVATION PAGE
+   ===================================== */
+.reservation {
+    --valid: #7cb342;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.reservation :focus-visible {
+    outline: 3px solid var(--tangerine);
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+
+/* =====================================
+   HERO
+   ===================================== */
+.reservation_hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    padding: 96px 24px;
+    text-align: center;
+}
+
+.reservation_hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background:
+        radial-gradient(60% 130% at 5% 40%, var(--b1) 30%, transparent 75%),
+        radial-gradient(50% 90% at 100% 0%, var(--b2) 30%, transparent 75%),
+        radial-gradient(48% 90% at 88% 105%, var(--b3) 25%, transparent 75%);
+}
+
+.reservation_hero .grain {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.5;
+    mix-blend-mode: soft-light;
+    pointer-events: none;
+    background-image: url("../img/home/grain.svg");
+}
+
+.reservation_sub {
+    margin: 0 0 24px;
+    font-size: 1.35rem;
+    font-style: italic;
+    color: var(--muted);
+}
+
+.reservation_title {
+    max-width: 14ch;
+    margin: 0 auto;
+    font-size: clamp(2.7rem, 6.4vw, 5.4rem);
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: -0.015em;
+}
+
+/* =====================================
+   LAYOUT
+   ===================================== */
+.reservation_layout {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    grid-template-areas:
+        "intro intro"
+        "form  aside";
+    column-gap: 48px;
+    width: min(1180px, 100% - 48px);
+    margin-inline: auto;
+    padding: 72px 0 96px;
+    align-items: start;
+}
+
+.reservation_intro {
+    grid-area: intro;
+}
+
+.reservation_heading {
+    margin: 0;
+    font-size: clamp(2rem, 4.4vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+}
+
+.reservation_lead {
+    margin: 12px 0 28px;
+    font-size: 1.2rem;
+    color: var(--muted);
+}
+
+/* =====================================
+   FORM
+   ===================================== */
+.reservation_form {
+    grid-area: form;
+    display: grid;
+    gap: 26px;
+    padding: 40px;
+    background: var(--surface);
+    border: 2px solid var(--line);
+    border-radius: 24px;
+}
+
+.form_row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.field {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.field label,
+.field legend {
+    display: block;
+    margin-bottom: 8px;
+    padding: 0;
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.field_optional {
+    font-weight: 500;
+    color: var(--muted);
+}
+
+.field input[type="text"],
+.field input[type="email"],
+.field input[type="tel"],
+.field input[type="date"],
+.field select,
+.field textarea {
+    width: 100%;
+    padding: 13px 16px;
+    font: inherit;
+    color: var(--ink);
+    background: var(--surface);
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field textarea {
+    resize: vertical;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+    color: var(--muted);
+    opacity: 0.8;
+}
+
+.field input[type="text"]:focus,
+.field input[type="email"]:focus,
+.field input[type="tel"]:focus,
+.field input[type="date"]:focus,
+.field select:focus,
+.field textarea:focus {
+    outline: none;
+    border-color: var(--light-bronze);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--tangerine) 30%, transparent);
+}
+
+.field_counter {
+    margin: 6px 0 0;
+    font-size: 0.85rem;
+    text-align: right;
+    color: var(--muted);
+}
+
+/* =====================================
+   VALIDATION MESSAGES
+   ===================================== */
+.field_message {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 0 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.field_message[hidden] {
+    display: none;
+}
+
+.field.is-invalid .field_message {
+    color: var(--reddish-brown);
+}
+
+.field.is-valid .field_message {
+    color: color-mix(in srgb, var(--valid) 55%, var(--color-text));
+}
+
+.field.is-invalid input,
+.field.is-invalid select,
+.field.is-invalid textarea {
+    border-color: var(--reddish-brown);
+    background: color-mix(in srgb, var(--reddish-brown) 6%, var(--surface));
+}
+
+.field.is-valid input[type="text"],
+.field.is-valid input[type="email"],
+.field.is-valid input[type="tel"],
+.field.is-valid input[type="date"],
+.field.is-valid select {
+    border-color: var(--valid);
+    background: color-mix(in srgb, var(--valid) 8%, var(--surface));
+}
+
+.field.is-invalid .chip span {
+    border-color: var(--reddish-brown);
+}
+
+/* =====================================
+   CHIPS
+   ===================================== */
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.chips--time {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(5.75rem, 1fr));
+}
+
+.chip span {
+    display: block;
+    min-width: 3.25rem;
+    padding: 11px 16px;
+    text-align: center;
+    white-space: nowrap;
+    background: var(--surface);
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.chip:hover input:not(:disabled) + span {
+    border-color: var(--light-bronze);
+}
+
+.chip input:checked + span {
+    color: var(--light-yellow);
+    background: var(--light-brown);
+    border-color: var(--light-brown);
+}
+
+.chip input:focus-visible + span {
+    outline: 3px solid var(--tangerine);
+    outline-offset: 3px;
+}
+
+.chip input:disabled + span {
+    color: var(--muted);
+    background: var(--soft);
+    text-decoration: line-through;
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.hours_note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: -2px 0 12px;
+    font-size: 0.92rem;
+    color: var(--muted);
+}
+
+/* =====================================
+   BUTTON
+   ===================================== */
+.reservation_button {
+    justify-self: start;
+    padding: 0.95rem 2rem;
+    font: 600 1.05rem var(--playfair-font);
+    color: var(--light-yellow);
+    background: var(--light-brown);
+    border: 2px solid transparent;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.3s, background-color 0.3s;
+}
+
+.reservation_button:hover {
+    background: var(--reddish-brown);
+    transform: translateY(-5px);
+}
+
+/* =====================================
+   SUMMARY
+   ===================================== */
+.reservation_aside {
+    grid-area: aside;
+    display: grid;
+    gap: 24px;
+    position: sticky;
+    top: 104px;
+}
+
+.summary {
+    padding: 28px 32px;
+    background: var(--surface);
+    border: 2px solid var(--line);
+    border-radius: 24px;
+}
+
+.summary_title {
+    margin: 0 0 18px;
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+
+.summary_list {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+}
+
+.summary_row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.summary_row dt {
+    color: var(--muted);
+}
+
+.summary_row dd {
+    margin: 0;
+    font-weight: 600;
+    text-align: right;
+}
+
+.reservation_note {
+    display: flex;
+    gap: 10px;
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--muted);
+}
+
+.reservation_note i {
+    margin-top: 0.3em;
+}
+
+/* =====================================
+   CONFIRMATION POP-UP
+   ===================================== */
+.confirmation {
+    width: min(440px, 100% - 32px);
+    padding: 0;
+    color: var(--ink);
+    background: var(--bg);
+    border: 0;
+    border-radius: 26px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+}
+
+.confirmation::backdrop {
+    background: rgba(46, 42, 37, 0.5);
+    backdrop-filter: blur(3px);
+}
+
+.confirmation[open] {
+    animation: pop 0.35s both;
+}
+
+@keyframes pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+.confirmation_body {
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+    padding: 40px 32px 32px;
+    text-align: center;
+}
+
+.confirmation_body p {
+    margin: 0;
+}
+
+.confirmation_icon {
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    font-size: 1.9rem;
+    color: var(--light-brown);
+    background: var(--b1);
+    border-radius: 50%;
+}
+
+.confirmation_title {
+    margin: 6px 0 0;
+    font-size: 1.8rem;
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.confirmation_details {
+    font-weight: 700;
+    color: var(--brand);
+}
+
+.confirmation .reservation_button {
+    justify-self: center;
+    margin-top: 12px;
+}
+
+/* =====================================
+   RESPONSIVE
+   ===================================== */
+@media (max-width: 900px) {
+    .reservation_layout {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "intro"
+            "form"
+            "aside";
+        row-gap: 24px;
+        padding: 48px 0 72px;
+    }
+
+    .reservation_aside {
+        position: static;
+    }
+}
+
+@media (max-width: 600px) {
+    .reservation_hero {
+        padding: 64px 20px;
+    }
+
+    .reservation_form {
+        padding: 24px 20px;
+    }
+
+    .form_row {
+        grid-template-columns: 1fr;
+    }
+
+    .reservation_button {
+        justify-self: stretch;
+    }
+}
+
+/* Headline animation */
+.split-title .w {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    padding-bottom: 0.1em;
+}
+
+.split-title .w i {
+    display: inline-block;
+    font-style: normal;
+    transform: translateY(105%);
+    animation: wordUp 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    animation-delay: calc(var(--n) * 80ms + 120ms);
+}
+
+@keyframes wordUp {
+    to { transform: none; }
+}
+
+.fade-up {
+    opacity: 0;
+    transform: translateY(16px);
+    animation: fadeUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    animation-delay: calc(var(--d, 0) * 100ms + 200ms);
+}
+
+@keyframes fadeUp {
+    to { opacity: 1; transform: none; }
+}

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reserve a Table | LRC Kitchen</title>
+    <link rel="stylesheet" href="../../assets/css/fontawesome_ico/css/all.min.css">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/reservation.css">
+    <script src="../../assets/js/common.js" defer></script>
+    <script src="../../assets/js/reservation.js" defer></script>
+</head>
+<body>
+    <div data-include="header"></div>
+
+    <main class="reservation" id="top">
+
+        <!-- ===== Hero ===== -->
+        <section class="reservation_hero">
+            <div class="grain"></div>
+
+            <p class="reservation_sub fade-up">Locally made. For every moment.</p>
+            <h1 class="reservation_title split-title" id="h1">Reserve your table effortlessly</h1>
+        </section>
+
+        <div class="reservation_layout">
+
+            <!-- ===== Heading ===== -->
+            <div class="reservation_intro">
+                <h2 class="reservation_heading" id="detailsTitle">Reservation details</h2>
+                <p class="reservation_lead">Tell us when you’re coming and we’ll hold your table.</p>
+            </div>
+
+            <!-- ===== Reservation form ===== -->
+            <form class="reservation_form" id="reservationForm" aria-labelledby="detailsTitle" novalidate>
+
+                <!-- Location + date -->
+                <div class="form_row">
+                    <div class="field" data-field="location">
+                        <label for="location">Location</label>
+                        <select id="location" name="location" required aria-describedby="location-message">
+                            <option value="">Choose a location</option>
+                            <option value="downtown">Downtown</option>
+                            <option value="riverside">Riverside</option>
+                        </select>
+                        <p class="field_message" id="location-message" aria-live="polite" hidden>
+                            <i class="fa-solid" aria-hidden="true"></i><span></span>
+                        </p>
+                    </div>
+
+                    <div class="field" data-field="date">
+                        <label for="date">Date</label>
+                        <input id="date" name="date" type="date" required aria-describedby="date-message">
+                        <p class="field_message" id="date-message" aria-live="polite" hidden>
+                            <i class="fa-solid" aria-hidden="true"></i><span></span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Party size -->
+                <fieldset class="field" data-field="party">
+                    <legend>Party size</legend>
+                    <div class="chips">
+                        <label class="chip"><input class="visually-hidden" type="radio" name="party" value="1"><span>1</span></label>
+                        <label class="chip"><input class="visually-hidden" type="radio" name="party" value="2" checked><span>2</span></label>
+                        <label class="chip"><input class="visually-hidden" type="radio" name="party" value="3"><span>3</span></label>
+                        <label class="chip"><input class="visually-hidden" type="radio" name="party" value="4"><span>4</span></label>
+                        <label class="chip"><input class="visually-hidden" type="radio" name="party" value="5"><span>5</span></label>
+                        <label class="chip"><input class="visually-hidden" type="radio" name="party" value="6"><span>6</span></label>
+                        <label class="chip"><input class="visually-hidden" type="radio" name="party" value="7+"><span>7+</span></label>
+                    </div>
+                    <p class="field_message" id="party-message" aria-live="polite" hidden>
+                        <i class="fa-solid" aria-hidden="true"></i><span></span>
+                    </p>
+                </fieldset>
+
+                <!-- Time (the slots are built by reservation.js) -->
+                <fieldset class="field" data-field="time">
+                    <legend>Time</legend>
+                    <p class="hours_note">
+                        <i class="fa-regular fa-clock" aria-hidden="true"></i>
+                        <span id="hoursNote"></span>
+                    </p>
+                    <div class="chips chips--time" id="timeSlots"></div>
+                    <p class="field_message" id="time-message" aria-live="polite" hidden>
+                        <i class="fa-solid" aria-hidden="true"></i><span></span>
+                    </p>
+                </fieldset>
+
+                <!-- Contact details -->
+                <div class="form_row">
+                    <div class="field" data-field="fullName">
+                        <label for="fullName">Full name</label>
+                        <input id="fullName" name="fullName" type="text" autocomplete="name"
+                               placeholder="Wanda Wingleton" required aria-describedby="fullName-message">
+                        <p class="field_message" id="fullName-message" aria-live="polite" hidden>
+                            <i class="fa-solid" aria-hidden="true"></i><span></span>
+                        </p>
+                    </div>
+
+                    <div class="field" data-field="email">
+                        <label for="email">Email</label>
+                        <input id="email" name="email" type="email" autocomplete="email"
+                               placeholder="you@example.com" required aria-describedby="email-message">
+                        <p class="field_message" id="email-message" aria-live="polite" hidden>
+                            <i class="fa-solid" aria-hidden="true"></i><span></span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="field" data-field="phone">
+                    <label for="phone">Phone</label>
+                    <input id="phone" name="phone" type="tel" autocomplete="tel"
+                           placeholder="(555) 123-4567" required aria-describedby="phone-message">
+                    <p class="field_message" id="phone-message" aria-live="polite" hidden>
+                        <i class="fa-solid" aria-hidden="true"></i><span></span>
+                    </p>
+                </div>
+
+                <!-- Optional notes -->
+                <div class="field">
+                    <label for="requests">Special requests <span class="field_optional">(optional)</span></label>
+                    <textarea id="requests" name="requests" rows="4" maxlength="300"
+                              placeholder="Allergies, celebrations, seating preferences"></textarea>
+                    <p class="field_counter" id="requestsCount">0 / 300</p>
+                </div>
+
+                <button class="reservation_button" type="submit">Confirm Reservation</button>
+            </form>
+
+            <!-- ===== Live summary ===== -->
+            <aside class="reservation_aside">
+                <section class="summary" aria-labelledby="summaryTitle">
+                    <h2 class="summary_title" id="summaryTitle">Your booking</h2>
+                    <dl class="summary_list">
+                        <div class="summary_row">
+                            <dt>Location</dt>
+                            <dd id="summaryLocation">—</dd>
+                        </div>
+                        <div class="summary_row">
+                            <dt>Date</dt>
+                            <dd id="summaryDate">—</dd>
+                        </div>
+                        <div class="summary_row">
+                            <dt>Time</dt>
+                            <dd id="summaryTime">—</dd>
+                        </div>
+                        <div class="summary_row">
+                            <dt>Guests</dt>
+                            <dd id="summaryGuests">—</dd>
+                        </div>
+                    </dl>
+                </section>
+
+                <p class="reservation_note">
+                    <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                    Tables are held for 15 minutes. For parties over 7 or private events, please contact us.
+                </p>
+            </aside>
+        </div>
+
+        <!-- ===== Confirmation pop-up ===== -->
+        <dialog class="confirmation" id="confirmation" aria-labelledby="confirmationTitle">
+            <div class="confirmation_body">
+                <div class="confirmation_icon">
+                    <i class="fa-solid fa-check" aria-hidden="true"></i>
+                </div>
+                <h2 class="confirmation_title" id="confirmationTitle">Your reservation is confirmed</h2>
+                <p id="confirmationText"></p>
+                <p class="confirmation_details" id="confirmationDetails"></p>
+                <button class="reservation_button" type="button" id="confirmationClose">Done</button>
+            </div>
+        </dialog>
+
+    </main>
+
+    <div data-include="footer"></div>
+</body>
+</html>

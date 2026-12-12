@@ -4,24 +4,10 @@
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const $ = (selector) => document.querySelector(selector);
 
-    function randomBetween(min, max) {
-        return min + Math.random() * (max - min);
-    }
-
-
     /* =====================================
-       HERO: headline reveal + blobs follow the pointer
+       HERO:
        ===================================== */
     const title = $('#h1');
-    const hero = $('#hero');
-    const blobs = Array.from(hero.querySelectorAll('.blob'));
-
-    let targetX = 0;
-    let targetY = 0;
-    let currentX = 0;
-    let currentY = 0;
-
-    // Keep the full sentence for screen readers, then wrap every word for the reveal animation
     title.setAttribute('aria-label', title.textContent);
     title.innerHTML = title.textContent
         .trim()
@@ -31,179 +17,98 @@
         })
         .join(' ');
 
-    hero.addEventListener('pointermove', function (e) {
-        const rect = hero.getBoundingClientRect();
-        targetX = (e.clientX - rect.left) / rect.width - 0.5;
-        targetY = (e.clientY - rect.top) / rect.height - 0.5;
-    });
-
-    hero.addEventListener('pointerleave', function () {
-        targetX = 0;
-        targetY = 0;
-    });
-
-    // Blobs ease toward the pointer and drift slowly on their own
-    function moveBlobs(time) {
-        currentX += (targetX - currentX) * 0.05;
-        currentY += (targetY - currentY) * 0.05;
-
-        blobs.forEach(function (blob, index) {
-            const strength = (index + 1) * 46;
-            const drift = reduceMotion ? 0 : Math.sin(time / 2400 + index * 2) * 14;
-            const x = currentX * strength + drift;
-            const y = currentY * strength + drift * 0.6;
-
-            blob.style.transform = 'translate(' + x + 'px,' + y + 'px)';
-        });
-
-        requestAnimationFrame(moveBlobs);
-    }
-    moveBlobs(0);
-
 
     /* =====================================
-       FEATURED DISHES: stippled card art
+       PHOTOS
        ===================================== */
-    document.querySelectorAll('canvas[data-art]').forEach(function (canvas) {
-        const ctx = canvas.getContext('2d');
-        const kind = canvas.dataset.art;   // "waves" or "stipple"
-        const card = canvas.parentElement;
-
-        let width;
-        let height;
-        let points = [];
-        let hovering = false;
-        let phase = 0;
-
-        function build() {
-            const rect = canvas.getBoundingClientRect();
-            const ratio = Math.min(devicePixelRatio || 1, 2);
-
-            width = canvas.width = rect.width * ratio;
-            height = canvas.height = rect.height * ratio;
-            points = [];
-
-            if (kind === 'waves') {
-                // two wavy bands of dots
-                for (let band = 0; band < 2; band++) {
-                    for (let i = 0; i < 1700; i++) {
-                        const t = Math.random();
-                        const baseY = height * (band ? 0.74 : 0.3) + Math.sin(t * 6 + (band ? 3.2 : 0)) * height * 0.14;
-                        const spread = (Math.random() + Math.random() + Math.random() - 1.5) * height * 0.12;
-
-                        points.push({
-                            x: t * width,
-                            y: baseY + spread,
-                            r: randomBetween(1.2, 3.6) * ratio,
-                            a: Math.random() * 6.28
-                        });
-                    }
-                }
-            } else {
-                // fine stipple, denser toward the top-left corner
-                for (let i = 0; i < 9000; i++) {
-                    const x = Math.random() * width;
-                    const y = Math.random() * height;
-                    const distance = (x / width + y / height) / 2;
-
-                    if (Math.random() < 0.85 - distance * 0.55) {
-                        points.push({
-                            x: x,
-                            y: y,
-                            r: randomBetween(0.6, 1.3) * ratio,
-                            a: Math.random() * 6.28
-                        });
-                    }
-                }
-            }
-
-            draw(0);
-        }
-
-        function draw(time) {
-            const isWaves = kind === 'waves';
-            const wobble = hovering ? 6 : 0;
-
-            ctx.fillStyle = isWaves ? '#CCD5AE' : '#FAEDCD';
-            ctx.fillRect(0, 0, width, height);
-
-            ctx.fillStyle = isWaves ? '#FEFAE0' : '#D4A373';
-            points.forEach(function (p) {
-                const x = p.x + Math.cos(p.a + time) * wobble;
-                const y = p.y + Math.sin(p.a + time * 1.3) * wobble;
-                ctx.fillRect(x, y, p.r, p.r);
-            });
-        }
-
-        // dots wobble only while the card is hovered or focused
-        function animate() {
-            phase += 0.03;
-            draw(phase);
-            if (hovering) requestAnimationFrame(animate);
-        }
-
-        function startHover() {
-            if (reduceMotion || hovering) return;
-            hovering = true;
-            animate();
-        }
-
-        function stopHover() {
-            hovering = false;
-            draw(0);
-        }
-
-        ['pointerenter', 'focus'].forEach(function (name) {
-            card.addEventListener(name, startHover);
-        });
-        ['pointerleave', 'blur'].forEach(function (name) {
-            card.addEventListener(name, stopHover);
-        });
-
-        build();
-        addEventListener('resize', build);
-    });
-
-    // Photos: set a path for each slot (e.g. 'assets/img/starter.jpg').
-    // Empty slots keep the painted fallback.
     const PHOTOS = {
-        starter: '',
-        main: '',
-        dessert: '',
-        welcome1: '',
-        welcome2: '',
-        welcome3: ''
+        starter:  'assets/img/home/starter.jpeg',
+        main:     'assets/img/home/main.jpeg',
+        dessert:  'assets/img/home/dessert.jpeg',
+        welcome1: 'assets/img/home/resto1.jpeg',
+        welcome2: 'assets/img/home/chef1.jpeg',
+        welcome3: 'assets/img/home/fromage.jpeg'
     };
 
-    document.querySelectorAll('[data-photo]').forEach(function (el) {
+    function loadPhoto(el) {
         const url = PHOTOS[el.dataset.photo];
-        if (url) el.style.setProperty('--photo', 'url("' + url + '")');
-    });
+        if (!url) return;
+
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = url;
+
+        img.decode()
+            .then(function () {
+                el.style.setProperty('--photo', 'url("' + img.src + '")');
+                el.classList.add('is-loaded');          // fades the photo in
+            })
+            .catch(function () {
+                console.warn('Photo could not be loaded: ' + url);
+            });
+    }
+
+    const photoSlots = document.querySelectorAll('[data-photo]');
+
+    if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    loadPhoto(entry.target);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { rootMargin: '400px 0px' });
+
+        photoSlots.forEach(function (slot) { observer.observe(slot); });
+    } else {
+        photoSlots.forEach(loadPhoto);
+    }
 
 
     /* =====================================
-       WELCOME: collage drifts with the pointer
+       WELCOME
        ===================================== */
     const collage = $('#collage');
+    const hasMouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-    if (collage && !reduceMotion) {
+    if (collage && hasMouse && !reduceMotion) {
         const host = collage.parentElement;
+        const frames = Array.from(collage.querySelectorAll('.fr'));
+
+        let rect = null;
+        let px = 0;
+        let py = 0;
+        let waiting = false;
+
+        function drift() {
+            waiting = false;
+            frames.forEach(function (frame) {
+                const depth = +frame.dataset.d;
+                frame.style.translate = (px * depth) + 'px ' + (py * depth) + 'px';
+            });
+        }
+
+        host.addEventListener('pointerenter', function () {
+            rect = host.getBoundingClientRect();
+        });
 
         host.addEventListener('pointermove', function (e) {
-            const rect = host.getBoundingClientRect();
-            const x = (e.clientX - rect.left) / rect.width - 0.5;
-            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            if (!rect) rect = host.getBoundingClientRect();
+            px = (e.clientX - rect.left) / rect.width - 0.5;
+            py = (e.clientY - rect.top) / rect.height - 0.5;
 
-            collage.querySelectorAll('.fr').forEach(function (frame) {
-                const depth = +frame.dataset.d;
-                frame.style.translate = (x * depth) + 'px ' + (y * depth) + 'px';
-            });
+            if (!waiting) {
+                waiting = true;
+                requestAnimationFrame(drift);
+            }
         });
 
         host.addEventListener('pointerleave', function () {
-            collage.querySelectorAll('.fr').forEach(function (frame) {
-                frame.style.translate = '';
-            });
+            px = 0;
+            py = 0;
+            rect = null;
+            drift();
         });
     }
 
@@ -228,11 +133,11 @@
 
 
     /* =====================================
-       REVIEWS: google-style review ribbon
+       REVIEWS
        ===================================== */
     const STAR = '<i class="fa-solid fa-star" aria-hidden="true"></i>';
     const FIVE_STARS = STAR + STAR + STAR + STAR + STAR;
-    
+
     const REVIEWS = [
         {
             name: 'Maya Roy',

@@ -247,6 +247,53 @@ header.navbar .burger:focus-visible {
     
 }
 
+.navbar_link:link,
+.navbar_link:visited {
+    color: var(--light-brown);
+}
+
+.navbar_link:hover,
+.navbar_link:focus {
+    color: var(--light-bronze);
+}
+
+.navbar_link:active {
+    color: var(--reddish-brown);
+}
+
+.navbar_link--cta:link,
+.navbar_link--cta:visited {
+    color: var(--light-yellow);
+}
+
+.navbar_link--cta:active {
+    background-color: var(--reddish-brown);
+}
+
+.navbar_link[aria-current="page"] {
+    color: var(--light-bronze);
+}
+
+.navbar_link[aria-current="page"]::after {
+    width: 100%;
+}
+
+.navbar_link--cta[aria-current="page"] {
+    background-color: var(--light-bronze);
+}
+.navbar {
+    transition: background-color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.navbar.is-scrolled {
+    background-color: color-mix(in srgb, var(--bg) 65%, transparent);
+    -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    backdrop-filter: blur(16px) saturate(1.4);
+    border-bottom-color: color-mix(in srgb, var(--papaya-whip) 50%, transparent);
+    box-shadow: 0 8px 24px rgba(60, 40, 20, 0.08);
+}
+
+
 @media (max-width: 860px) {
     header.navbar .burger {
         display: inline-flex;
@@ -283,18 +330,13 @@ header.navbar .burger:focus-visible {
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    header.navbar .navbar_link,
-    header.navbar .navbar_link--cta {
-        transition: none;
-    }
-}
 /* =====================================
     FOOTER PAGE
    ===================================== */
 .footer {
     color: var(--color-text);
     background-color: var(--cornsilk);
+    border-top: 2px solid var(--line);
 }
 
 /* === TOP TIER STYLES === */
@@ -407,7 +449,44 @@ header.navbar .burger:focus-visible {
     outline: 2px solid var(--reddish-brown);
     outline-offset: 3px;
 }
+.footer_links a:link,
+.footer_links a:visited,
+.footer_bottom a:link,
+.footer_bottom a:visited {
+    color: var(--light-brown);
+}
 
+.footer_links a:hover,
+.footer_links a:focus,
+.footer_bottom a:hover,
+.footer_bottom a:focus {
+    color: var(--light-bronze);
+}
+
+.footer_links a:active,
+.footer_bottom a:active {
+    color: var(--reddish-brown);
+}
+
+.footer_links li:last-of-type {
+    margin-bottom: 0;
+}
+
+.footer_brand p:first-of-type {
+    max-width: 44ch;
+}
+
+.footer_updated {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.8rem;
+    opacity: 0.85;
+}
+
+.footer_links a[aria-current="page"] {
+    color: var(--light-bronze);
+    text-decoration: underline;
+}
 /* Media query Larger windows */
 @media (min-width: 768px) {
     .footer_top-container {
@@ -420,7 +499,7 @@ header.navbar .burger:focus-visible {
         text-align: left;
     }
 }
-       
+
 /* =====================================
    ABOUT US PAGE
    ===================================== */
