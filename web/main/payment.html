@@ -1,296 +1,219 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<<<<<<< Updated upstream
-    <title>Demo Payment | LRC Kitchen</title>
-=======
-    <meta name="description" content="LRC Kitchen online ordering checkout page.">
+    <meta name="description" content="Complete your LRC Kitchen order payment.">
     <meta name="author" content="LRC Kitchen">
 
     <title>Payment | LRC Kitchen</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
->>>>>>> Stashed changes
-
+    <link rel="stylesheet" href="../../assets/css/style.css">
     <link rel="stylesheet" href="../../assets/css/Payment_Style.css">
 </head>
 
 <body>
 
-<<<<<<< Updated upstream
-    <div class="payment-container">
+    <main class="payment-page">
 
-        <div class="payment-header">
-            <span class="payment-icon">✦</span>
-            <h1>Secure Checkout</h1>
-            <p>Complete your order with LRC Kitchen.</p>
-            <span class="demo-label">DEMO PAYMENT ONLY</span>
-        </div>
+        <!-- Payment Heading -->
+        <section class="payment-heading">
+            <p class="payment-eyebrow">LRC KITCHEN</p>
+            <h1>Complete Your Order</h1>
+            <p>
+                You're almost there! Review your order and enter
+                your payment details below.
+            </p>
+        </section>
 
 
-        <!-- ORDER DETAILS -->
-        <div class="payment-order">
+        <!-- Order Summary -->
+        <section class="payment-order-summary">
 
             <h2>Order Summary</h2>
 
-            <div id="payment-items">
-                <p>Waiting for your order...</p>
+            <div class="payment-customer-details">
+
+                <div>
+                    <span>Customer</span>
+                    <strong id="payment-customer">Not provided</strong>
+                </div>
+
+                <div>
+                    <span>Order Type</span>
+                    <strong id="payment-order-type">Not selected</strong>
+                </div>
+
+                <div>
+                    <span>Preferred Date</span>
+                    <strong id="payment-date">Not selected</strong>
+                </div>
+
+                <div>
+                    <span>Preferred Time</span>
+                    <strong id="payment-time">Not selected</strong>
+                </div>
+
             </div>
 
-            <div class="payment-line">
-                <span>Subtotal</span>
-                <span id="payment-subtotal">$0.00</span>
+
+            <div class="payment-items-section">
+
+                <h3>Your Items</h3>
+
+                <div id="payment-items">
+                    <p>Your order details will appear here.</p>
+                </div>
+
             </div>
 
-            <div class="payment-line">
-                <span>Tax</span>
-                <span id="payment-tax">$0.00</span>
+
+            <div class="payment-totals">
+
+                <div class="payment-total-row">
+                    <span>Subtotal</span>
+                    <span id="payment-subtotal">$0.00</span>
+                </div>
+
+                <div class="payment-total-row">
+                    <span>Discount</span>
+                    <span id="payment-discount">$0.00</span>
+                </div>
+
+                <div class="payment-total-row">
+                    <span>Tax</span>
+                    <span id="payment-tax">$0.00</span>
+                </div>
+
+                <div class="payment-total-row payment-grand-total">
+                    <strong>Total to Pay</strong>
+                    <strong id="payment-total">$0.00</strong>
+                </div>
+
             </div>
 
-            <div class="payment-line payment-total">
-                <strong>Total to Pay</strong>
-                <strong id="payment-total">$0.00</strong>
-            </div>
+        </section>
 
-            <p class="order-type">
-                Order type: <strong id="payment-order-type">Not selected</strong>
+
+        <!-- Payment Form -->
+        <section class="payment-form-section">
+
+            <h2>Payment Details</h2>
+
+            <p class="payment-instruction">
+                Enter the demonstration card details below
+                to complete your order.
             </p>
 
-        </div>
+
+            <!-- Demo Payment Notice -->
+            <div class="demo-warning">
+                <strong>Demo Payment Only</strong>
+
+                <p>
+                    This is a student website demonstration.
+                    No real payment will be processed.
+                    Do not enter actual bank or credit card details.
+                </p>
+            </div>
 
 
-        <!-- DEMO PAYMENT FORM -->
-        <div class="payment-form">
+            <form id="payment-form">
 
-            <h2>Payment Information</h2>
+                <div class="payment-form-group">
+                    <label for="card-name">Name on Card</label>
 
-            <p class="demo-notice">
-                This is a demonstration payment form.
-                Do not enter real payment information.
-            </p>
+                    <input
+                        type="text"
+                        id="card-name"
+                        name="card-name"
+                        placeholder="Enter cardholder name"
+                        autocomplete="off"
+                        required
+                    >
+                </div>
 
-            <form id="demo-payment-form">
 
-                <label for="cardholder">Cardholder Name</label>
-                <input
-                    type="text"
-                    id="cardholder"
-                    placeholder="Example: Alex Smith"
-                    required
-                >
+                <div class="payment-form-group">
+                    <label for="card-number">Card Number</label>
 
-                <label for="card-number">Demo Card Number</label>
-                <input
-                    type="text"
-                    id="card-number"
-                    placeholder="1234 5678 9012 3456"
-                    inputmode="numeric"
-                    maxlength="19"
-                    required
-                >
+                    <input
+                        type="text"
+                        id="card-number"
+                        name="card-number"
+                        placeholder="0000 0000 0000 0000"
+                        inputmode="numeric"
+                        maxlength="23"
+                        autocomplete="off"
+                        required
+                    >
+                </div>
 
-                <div class="payment-input-row">
 
-                    <div>
-                        <label for="expiry">Expiry Date</label>
+                <div class="payment-card-row">
+
+                    <div class="payment-form-group">
+                        <label for="card-expiry">Expiry Date</label>
+
                         <input
                             type="text"
-                            id="expiry"
+                            id="card-expiry"
+                            name="card-expiry"
                             placeholder="MM/YY"
                             maxlength="5"
+                            autocomplete="off"
                             required
                         >
                     </div>
 
-                    <div>
-                        <label for="cvv">Demo CVV</label>
+
+                    <div class="payment-form-group">
+                        <label for="card-cvv">CVV</label>
+
                         <input
-                            type="text"
-                            id="cvv"
+                            type="password"
+                            id="card-cvv"
+                            name="card-cvv"
                             placeholder="123"
-                            maxlength="3"
                             inputmode="numeric"
+                            maxlength="4"
+                            autocomplete="off"
                             required
                         >
                     </div>
 
                 </div>
 
-                <button type="submit" id="pay-button">
-                    Pay Now
-                </button>
 
-                <p id="payment-message" aria-live="polite"></p>
-
-            </form>
-
-        </div>
+                <p
+                    id="payment-message"
+                    class="payment-message"
+                    aria-live="polite"
+                ></p>
 
 
-        <div class="payment-footer">
-            <p>Thank you for choosing LRC Kitchen!</p>
-            <p>Demo checkout — no real transaction will occur.</p>
-        </div>
-
-    </div>
-=======
-    <main class="payment-page">
-
-        <!-- PAGE HEADING -->
-        <header class="payment-heading">
-
-            <p class="payment-eyebrow">LRC KITCHEN</p>
-
-            <h1>Complete Your Order</h1>
-
-            <p>Review your order and enter your payment details.</p>
-
-        </header>
-
-
-        <!-- ORDER SUMMARY -->
-        <section class="payment-order-summary">
-
-            <h2>Order Summary</h2>
-
-            <p id="payment-customer">
-                Customer: Waiting for order details...
-            </p>
-
-            <p id="payment-order-type"></p>
-
-
-            <!-- ORDER ITEMS -->
-            <div id="payment-items">
-
-                <p>Your selected items will appear here.</p>
-
-            </div>
-
-
-            <!-- PAYMENT BREAKDOWN -->
-            <div class="payment-total">
-
-                <p>
-                    Subtotal
-                    <span id="payment-subtotal">$0.00</span>
-                </p>
-
-                <p>
-                    Promotional Savings
-                    <span id="payment-discount">-$0.00</span>
-                </p>
-
-                <p>
-                    Tax (5%)
-                    <span id="payment-tax">$0.00</span>
-                </p>
-
-                <p class="payment-grand-total">
-                    Total
-                    <span id="payment-total">$0.00</span>
-                </p>
-
-            </div>
-
-        </section>
-
-
-        <!-- PAYMENT FORM -->
-        <section class="payment-form-section">
-
-            <h2>Payment Details</h2>
-
-            <p class="demo-warning">
-                This is a demonstration checkout. Do not enter real payment information.
-                No actual payment will be processed.
-            </p>
-
-
-            <form id="payment-form">
-
-                <label for="card-name">
-                    Name on Card *
-                </label>
-
-                <input type="text"
-                    id="card-name"
-                    name="card-name"
-                    placeholder="Cardholder name"
-                    required
-                    minlength="2">
-
-
-                <label for="card-number">
-                    Card Number *
-                </label>
-
-                <input type="text"
-                    id="card-number"
-                    name="card-number"
-                    placeholder="Enter card number"
-                    inputmode="numeric"
-                    autocomplete="off"
-                    maxlength="23"
-                    pattern="[0-9 ]{13,23}"
-                    required>
-
-
-                <label for="card-expiry">
-                    Expiry Date *
-                </label>
-
-                <input type="month"
-                    id="card-expiry"
-                    name="card-expiry"
-                    required>
-
-
-                <label for="card-cvv">
-                    Security Code *
-                </label>
-
-                <input type="password"
-                    id="card-cvv"
-                    name="card-cvv"
-                    placeholder="CVV"
-                    inputmode="numeric"
-                    autocomplete="off"
-                    maxlength="4"
-                    pattern="[0-9]{3,4}"
-                    required>
-
-
-                <button type="submit" id="pay-button">
+                <button
+                    type="submit"
+                    id="pay-button"
+                    class="pay-button"
+                >
                     Complete Payment
                 </button>
 
-
-                <p id="payment-message"
-                    role="status"
-                    aria-live="polite"></p>
-
             </form>
+
+
+            <p class="payment-disclaimer">
+                <span aria-hidden="true">&#128274;</span>
+                Your payment information is used only for this
+                demonstration and is not stored.
+            </p>
 
         </section>
 
-
-        <!-- DISCLAIMER -->
-        <p class="payment-disclaimer">
-            Payment processing is simulated for this website prototype.
-        </p>
-
     </main>
->>>>>>> Stashed changes
 
 
     <script src="../../assets/js/payment.js"></script>

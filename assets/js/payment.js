@@ -1,286 +1,389 @@
-<<<<<<< Updated upstream
 
-// =====================================
-// LRC KITCHEN - DEMO PAYMENT
-// =====================================
+/* =========================================
+   LRC KITCHEN - PAYMENT PAGE
+   ========================================= */
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    const paymentItems = document.getElementById("payment-items");
-
-    const subtotalElement =
-        document.getElementById("payment-subtotal");
-
-    const taxElement =
-        document.getElementById("payment-tax");
-
-    const totalElement =
-        document.getElementById("payment-total");
-
-    const orderTypeElement =
-        document.getElementById("payment-order-type");
-
-    const paymentForm =
-        document.getElementById("demo-payment-form");
-
-    const paymentMessage =
-        document.getElementById("payment-message");
-
-
-    // Receive order information from the parent page
-    window.addEventListener("message", function (event) {
-
-        if (event.origin !== window.location.origin) return;
-
-        if (!event.data || event.data.type !== "LRC_ORDER") return;
-
-        const order = event.data;
-
-        // Display ordered items
-        paymentItems.innerHTML = "";
-
-        order.items.forEach(item => {
-
-            const itemElement = document.createElement("div");
-
-            itemElement.className = "payment-item";
-
-            const name = document.createElement("span");
-            name.textContent =
-                item.name + " × " + item.quantity;
-
-            const price = document.createElement("strong");
-            price.textContent =
-                "$" + (item.price * item.quantity).toFixed(2);
-
-            itemElement.append(name, price);
-
-            paymentItems.appendChild(itemElement);
-
-        });
-
-        // Display totals
-        subtotalElement.textContent =
-            "$" + order.subtotal.toFixed(2);
-
-        taxElement.textContent =
-            "$" + order.tax.toFixed(2);
-
-        totalElement.textContent =
-            "$" + order.total.toFixed(2);
-
-        orderTypeElement.textContent = order.orderType;
-
-        paymentMessage.textContent = "";
-=======
-document.addEventListener("DOMContentLoaded", function () {
+    // =====================================
+    // ELEMENTS
+    // =====================================
 
     const paymentForm = document.getElementById("payment-form");
-    const paymentMessage = document.getElementById("payment-message");
 
-    const cardNumber = document.getElementById("card-number");
-    const expiryInput = document.getElementById("card-expiry");
+    const customerElement = document.getElementById("payment-customer");
+    const orderTypeElement = document.getElementById("payment-order-type");
+    const dateElement = document.getElementById("payment-date");
+    const timeElement = document.getElementById("payment-time");
+
+    const itemsElement = document.getElementById("payment-items");
+
+    const subtotalElement = document.getElementById("payment-subtotal");
+    const discountElement = document.getElementById("payment-discount");
+    const taxElement = document.getElementById("payment-tax");
+    const totalElement = document.getElementById("payment-total");
+
+    const cardNameInput = document.getElementById("card-name");
+    const cardNumberInput = document.getElementById("card-number");
+    const cardExpiryInput = document.getElementById("card-expiry");
+    const cardCvvInput = document.getElementById("card-cvv");
+
+    const paymentMessage = document.getElementById("payment-message");
     const payButton = document.getElementById("pay-button");
 
-    let orderReceived = false;
 
-    const currentDate = new Date();
+    // =====================================
+    // VARIABLES
+    // =====================================
 
-    const currentMonth =
-        currentDate.getFullYear() + "-" +
-        String(currentDate.getMonth() + 1).padStart(2, "0");
+    let currentOrder = null;
 
-    expiryInput.min = currentMonth;
+    const money = amount => "$" + Number(amount).toFixed(2);
 
 
-    // Receive order information from order.html
+    // =====================================
+    // SEND READY MESSAGE TO ORDER PAGE
+    // =====================================
+
+    function sendReadyMessage() {
+
+        if (window.parent !== window) {
+
+            window.parent.postMessage(
+                { type: "LRC_PAYMENT_READY" },
+                window.location.origin
+            );
+
+        }
+
+    }
+
+
+    // =====================================
+    // RECEIVE MESSAGES FROM ORDER PAGE
+    // =====================================
+
     window.addEventListener("message", function (event) {
 
-        if (event.origin !== window.location.origin) return;
-        if (event.source !== window.parent) return;
+        // Accept messages only from the parent page
+        // on the same website.
+
+        if (event.origin !== window.location.origin) {
+            return;
+        }
+
+        if (event.source !== window.parent) {
+            return;
+        }
+
+
+        // Parent is checking whether payment page is ready.
+
+        if (event.data && event.data.type === "LRC_PING") {
+
+            sendReadyMessage();
+
+            return;
+        }
+
+
+        // Receive order information.
 
         if (event.data && event.data.type === "LRC_ORDER") {
 
-            const order = event.data.order;
+            currentOrder = event.data.order;
 
-            orderReceived = true;
+            if (currentOrder) {
+                displayOrder(currentOrder);
+            }
 
-            paymentForm.reset();
+        }
 
-            paymentMessage.textContent = "";
-
-            payButton.disabled = false;
-            payButton.textContent = "Complete Payment";
-
-
-            // Customer information
-            document.getElementById("payment-customer").textContent =
-                "Customer: " + order.customer;
-
-            document.getElementById("payment-order-type").textContent =
-                "Order type: " + order.orderType +
-                " | Date: " + order.date +
-                " | Time: " + order.time;
+    });
 
 
-            // Display ordered items
-            const itemsContainer =
-                document.getElementById("payment-items");
+    // =====================================
+    // DISPLAY ORDER DETAILS
+    // =====================================
 
-            itemsContainer.innerHTML = "";
+    function displayOrder(order) {
 
-            order.items.forEach(function (item) {
+        customerElement.textContent = order.customer || "Not provided";
 
-                const row = document.createElement("div");
-                row.className = "payment-item";
+        orderTypeElement.textContent = order.orderType || "Not selected";
 
-                const name = document.createElement("span");
+        dateElement.textContent = order.date || "Not selected";
 
-                name.textContent =
+        timeElement.textContent = order.time || "Not selected";
+
+
+        // Display ordered products.
+
+        itemsElement.innerHTML = "";
+
+        if (Array.isArray(order.items)) {
+
+            order.items.forEach(item => {
+
+                const itemRow = document.createElement("div");
+                itemRow.className = "payment-item";
+
+                const itemName = document.createElement("span");
+
+                itemName.textContent =
                     item.name + " × " + item.quantity;
 
-                const price = document.createElement("span");
+                const itemPrice = document.createElement("span");
 
-                price.textContent =
-                    "$" + (item.price * item.quantity).toFixed(2);
+                itemPrice.textContent = money(
+                    item.price * item.quantity
+                );
 
-                row.append(name, price);
+                itemRow.appendChild(itemName);
+                itemRow.appendChild(itemPrice);
 
-                itemsContainer.appendChild(row);
+                itemsElement.appendChild(itemRow);
 
             });
 
+        }
 
-            // Display payment breakdown
-            document.getElementById("payment-subtotal").textContent =
-                "$" + order.subtotal.toFixed(2);
 
-            document.getElementById("payment-discount").textContent =
-                "-$" + order.discount.toFixed(2);
+        // Display totals.
 
-            document.getElementById("payment-tax").textContent =
-                "$" + order.tax.toFixed(2);
+        subtotalElement.textContent = money(order.subtotal);
 
-            document.getElementById("payment-total").textContent =
-                "$" + order.total.toFixed(2);
+        discountElement.textContent =
+            "-" + money(order.discount);
+
+        taxElement.textContent = money(order.tax);
+
+        totalElement.textContent = money(order.total);
+
+        paymentMessage.textContent = "";
+
+    }
+
+
+    // =====================================
+    // FORMAT CARD NUMBER
+    // =====================================
+
+    cardNumberInput.addEventListener("input", function () {
+
+        let digits = this.value.replace(/\D/g, "");
+
+        // Maximum of 19 digits.
+
+        digits = digits.substring(0, 19);
+
+        // Separate digits into groups of four.
+
+        this.value = digits.match(/.{1,4}/g)?.join(" ") || "";
+
+    });
+
+
+    // =====================================
+    // FORMAT EXPIRY DATE
+    // =====================================
+
+    cardExpiryInput.addEventListener("input", function () {
+
+        let digits = this.value.replace(/\D/g, "");
+
+        digits = digits.substring(0, 4);
+
+        if (digits.length >= 3) {
+
+            this.value =
+                digits.substring(0, 2) + "/" +
+                digits.substring(2);
+
+        } else {
+
+            this.value = digits;
 
         }
->>>>>>> Stashed changes
 
     });
 
 
-<<<<<<< Updated upstream
-    // Simulate payment
-=======
-    // Format card number into groups of four digits
-    cardNumber.addEventListener("input", function () {
+    // =====================================
+    // CVV - NUMBERS ONLY
+    // =====================================
 
-        const digits = cardNumber.value
+    cardCvvInput.addEventListener("input", function () {
+
+        this.value = this.value
             .replace(/\D/g, "")
-            .slice(0, 19);
-
-        cardNumber.value =
-            digits.replace(/(.{4})/g, "$1 ").trim();
+            .substring(0, 4);
 
     });
 
 
-    // Handle payment submission
->>>>>>> Stashed changes
+    // =====================================
+    // VALIDATE EXPIRY DATE
+    // =====================================
+
+    function isValidExpiry(expiry) {
+
+        if (!/^\d{2}\/\d{2}$/.test(expiry)) {
+            return false;
+        }
+
+        const parts = expiry.split("/");
+
+        const month = Number(parts[0]);
+        const year = 2000 + Number(parts[1]);
+
+        if (month < 1 || month > 12) {
+            return false;
+        }
+
+        const now = new Date();
+
+        const currentMonth = now.getMonth() + 1;
+        const currentYear = now.getFullYear();
+
+        if (year < currentYear) {
+            return false;
+        }
+
+        if (
+            year === currentYear &&
+            month < currentMonth
+        ) {
+            return false;
+        }
+
+        return true;
+
+    }
+
+
+    // =====================================
+    // PAYMENT FORM SUBMISSION
+    // =====================================
+
     paymentForm.addEventListener("submit", function (event) {
 
         event.preventDefault();
 
-<<<<<<< Updated upstream
-        paymentMessage.textContent =
-            "Processing demo payment...";
+        paymentMessage.textContent = "";
+        paymentMessage.style.color = "var(--reddish-brown)";
 
-        // No actual payment is processed
-        setTimeout(function () {
 
-            paymentMessage.textContent =
-                "Demo payment successful! Thank you for your order.";
+        // Make sure an order has been received.
 
-            // Notify the parent order page
-            window.parent.postMessage({
-
-                type: "LRC_PAYMENT_SUCCESS"
-
-            }, window.location.origin);
-
-        }, 1000);
-
-    });
-
-});
-=======
-        if (!orderReceived) {
+        if (!currentOrder) {
 
             paymentMessage.textContent =
-                "Please return to your order and try again.";
+                "Order information is missing. Please return to checkout.";
 
             return;
         }
 
 
-        if (!paymentForm.checkValidity()) {
+        // Collect demonstration form values.
 
-            paymentForm.reportValidity();
+        const cardName = cardNameInput.value.trim();
 
-            return;
-        }
+        const cardNumber = cardNumberInput.value.replace(/\D/g, "");
 
+        const cardExpiry = cardExpiryInput.value.trim();
 
-        // Validate card number length
-        const digits = cardNumber.value.replace(/\s/g, "");
-
-        if (digits.length < 13 || digits.length > 19) {
-
-            cardNumber.setCustomValidity(
-                "Enter a valid card number."
-            );
-
-            cardNumber.reportValidity();
-
-            cardNumber.setCustomValidity("");
-
-            return;
-        }
+        const cardCvv = cardCvvInput.value.trim();
 
 
-        // Validate expiry date
-        if (expiryInput.value < currentMonth) {
+        // Validate cardholder name.
 
-            expiryInput.setCustomValidity(
-                "Please enter a valid expiry date."
-            );
+        if (cardName.length < 2) {
 
-            expiryInput.reportValidity();
+            paymentMessage.textContent =
+                "Please enter the name shown on your demonstration card.";
 
-            expiryInput.setCustomValidity("");
+            cardNameInput.focus();
 
             return;
         }
 
 
-        // Simulated payment confirmation
-        paymentMessage.textContent =
-            "Payment successful!";
+        // Validate card number.
+
+        if (
+            cardNumber.length < 13 ||
+            cardNumber.length > 19
+        ) {
+
+            paymentMessage.textContent =
+                "Please enter a card number containing 13 to 19 digits.";
+
+            cardNumberInput.focus();
+
+            return;
+        }
+
+
+        // Validate expiry date.
+
+        if (!isValidExpiry(cardExpiry)) {
+
+            paymentMessage.textContent =
+                "Please enter a valid, non-expired expiry date (MM/YY).";
+
+            cardExpiryInput.focus();
+
+            return;
+        }
+
+
+        // Validate CVV.
+
+        if (!/^\d{3,4}$/.test(cardCvv)) {
+
+            paymentMessage.textContent =
+                "Please enter a valid 3 or 4 digit CVV.";
+
+            cardCvvInput.focus();
+
+            return;
+        }
+
+
+        // =================================
+        // DEMONSTRATION PAYMENT SUCCESS
+        // =================================
+
+        // No actual payment is processed.
+        // Card information is not stored.
 
         payButton.disabled = true;
-        payButton.textContent = "Payment Complete";
+
+        payButton.textContent = "Processing...";
+
+        paymentMessage.style.color = "green";
+
+        paymentMessage.textContent =
+            "Demo payment successful! Confirming your order...";
 
 
-        // Notify order.html
+        // Notify the parent order page.
+
         window.parent.postMessage(
-            { type: "LRC_PAYMENT_SUCCESS" },
+            {
+                type: "LRC_PAYMENT_SUCCESS"
+            },
             window.location.origin
         );
 
-        orderReceived = false;
-
     });
 
+
+    // =====================================
+    // INITIALIZE
+    // =====================================
+
+    sendReadyMessage();
+
 });
->>>>>>> Stashed changes

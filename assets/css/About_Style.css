@@ -1,618 +1,279 @@
-<<<<<<< Updated upstream
-/* =====================================
-   LRC KITCHEN - ABOUT US
-   MODERN CASUAL DESIGN
-   ===================================== */
 
-:root {
-    --about-background: #FEFAE0;
-    --about-cream: #F6F4D2;
-    --about-beige: #E9EDC9;
-    --about-green: #CCD5AE;
-    --about-brown: #8B5E3C;
-    --about-dark: #2E2A25;
-    --about-accent: #D4A373;
-}
+/* =========================================
+   LRC KITCHEN - ABOUT PAGE STYLES
+========================================= */
 
-
-/* GENERAL */
-
+/* General Page */
 .about-page {
     width: 100%;
     overflow: hidden;
-    background-color: var(--about-background);
-    color: var(--about-dark);
-=======
-
-/* =========================================
-   LRC KITCHEN - ABOUT US PAGE
-   ========================================= */
-
-
-/* ---------- PAGE DEFAULTS ---------- */
-
-.about-page {
-    background-color: #FEFAE0;
-    color: #2E2A25;
-    font-family: 'Playfair Display', Georgia, serif;
-}
-
-.about-page * {
-    box-sizing: border-box;
->>>>>>> Stashed changes
+    background-color: var(--cornsilk);
+    color: var(--color-text);
 }
 
 .about-page h1,
 .about-page h2,
-.about-page h3 {
-<<<<<<< Updated upstream
+.about-page h3,
+.about-page h4 {
     font-family: var(--quesha-font);
-    font-weight: normal;
-    line-height: 1.2;
-    color: var(--about-dark);
 }
 
 .about-page p {
     font-family: var(--playfair-font);
-    line-height: 1.8;
-}
-
-
-/* HERO */
-
-.about-hero {
-    min-height: 480px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 80px 25px;
-    background-color: var(--about-beige);
-}
-
-.about-hero-content {
-    max-width: 750px;
-}
-
-.about-hero h1 {
-    font-size: clamp(3rem, 7vw, 5rem);
-    margin: 15px 0;
-    color: var(--about-dark);
-}
-
-.about-hero p:not(.about-subtitle) {
-    max-width: 600px;
-    margin: 20px auto 30px;
-    font-size: 1.1rem;
-}
-
-.about-subtitle {
-    color: var(--about-brown);
-    font-size: 0.85rem;
-    font-weight: 600;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-}
-
-
-/* BUTTONS */
-
-.about-button {
-    display: inline-block;
-    background-color: var(--about-brown);
-    color: var(--about-background);
-    padding: 13px 28px;
-    border-radius: 30px;
-    text-decoration: none;
-    font-family: var(--playfair-font);
-    transition: all 0.3s ease;
-}
-
-.about-button:hover {
-    background-color: var(--about-dark);
-    transform: translateY(-2px);
-}
-
-
-/* OUR STORY */
-
-.about-story {
-    max-width: 1150px;
-    margin: 90px auto;
-    padding: 0 30px;
-
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: 65px;
-}
-
-.about-story-image img {
-    width: 100%;
-    height: 400px;
-    object-fit: contain;
-    display: block;
-    border-radius: 12px;
-    background-color: var(--about-cream);
-}
-
-.about-story-content h2 {
-    font-size: 2.8rem;
-    margin: 12px 0 20px;
-}
-
-.about-story-content p:not(.about-subtitle) {
-=======
-    font-family: 'Quesha', 'Playfair Display', Georgia, serif;
-    font-weight: normal;
-    line-height: 1.15;
-}
-
-.about-page p {
     line-height: 1.8;
 }
 
 .about-eyebrow {
-    color: #A44A3F;
-    font-size: 0.78rem;
+    color: var(--reddish-brown);
+    font-family: var(--quesha-font);
+    font-size: 1rem;
     font-weight: bold;
     letter-spacing: 3px;
     text-transform: uppercase;
-    margin-bottom: 14px;
-}
-
-
-/* ---------- BUTTONS ---------- */
-
-.about-button {
-    display: inline-block;
-    padding: 13px 25px;
-
-    background-color: #A44A3F;
-    color: #FEFAE0;
-
-    border: 2px solid #A44A3F;
-    border-radius: 5px;
-
-    text-decoration: none;
-    font-family: 'Playfair Display', Georgia, serif;
-
-    transition:
-        background-color 0.3s ease,
-        color 0.3s ease,
-        transform 0.3s ease;
-}
-
-.about-button:hover {
-    background-color: #8B5E3C;
-    border-color: #8B5E3C;
-    transform: translateY(-3px);
-}
-
-.about-button:focus {
-    outline: 3px solid #CCD5AE;
-    outline-offset: 4px;
-}
-
-.about-button:active {
-    transform: translateY(0);
+    margin-bottom: 15px;
 }
 
 
 /* =========================================
-   HERO SECTION - BACKGROUND VIDEO
-   ========================================= */
+   HERO SECTION
+========================================= */
 
 .about-hero {
     position: relative;
-    isolation: isolate;
-    overflow: hidden;
-
-    min-height: 490px;
-
+    min-height: 600px;
+    width: 100%;
     display: flex;
     align-items: center;
-
-    padding: 75px 9%;
-
-    color: #FEFAE0;
-    background-color: #2E2A25;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    background-color: var(--light-brown);
 }
-
-/* Background video */
 
 .about-hero-video {
     position: absolute;
     inset: 0;
-    z-index: -2;
-
     width: 100%;
     height: 100%;
-
     object-fit: cover;
-    object-position: center;
+    z-index: 0;
 }
-
-/* Dark overlay over the video */
 
 .about-hero-overlay {
     position: absolute;
     inset: 0;
-    z-index: -1;
-
     background: linear-gradient(
-        90deg,
-        rgba(30, 27, 23, 0.82),
-        rgba(30, 27, 23, 0.30)
+        rgba(0, 0, 0, 0.35),
+        rgba(0, 0, 0, 0.68)
     );
+    z-index: 1;
 }
-
-/* Hero text */
 
 .about-hero-content {
     position: relative;
+    z-index: 2;
+    max-width: 850px;
+    padding: 60px 25px;
+    color: var(--cornsilk);
+}
+
+.about-hero-content .about-eyebrow {
+    color: var(--green-tea);
+}
+
+.about-hero-content h1 {
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    line-height: 1.15;
+    margin: 15px 0 25px;
+    text-shadow: 2px 3px 8px rgba(0, 0, 0, 0.4);
+}
+
+.about-hero-content p {
+    font-size: 1.15rem;
     max-width: 650px;
+    margin: 0 auto 30px;
 }
 
-.about-hero .about-eyebrow {
-    color: #CCD5AE;
+
+/* Buttons */
+
+.about-button {
+    display: inline-block;
+    background-color: var(--reddish-brown);
+    color: var(--cornsilk);
+    text-decoration: none;
+    padding: 14px 30px;
+    border: 2px solid var(--reddish-brown);
+    border-radius: 30px;
+    font-family: var(--quesha-font);
+    font-size: 1.1rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
 }
 
-.about-hero h1 {
-    font-size: clamp(3rem, 6vw, 5.3rem);
-    margin: 0 0 20px;
-
-    text-shadow: 2px 3px 8px rgba(0, 0, 0, 0.45);
+.about-button:hover {
+    background-color: var(--light-brown);
+    border-color: var(--light-brown);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
 }
 
-.about-hero-content > p:not(.about-eyebrow) {
-    max-width: 520px;
-    font-size: 1.05rem;
-    margin-bottom: 30px;
+.about-button:focus {
+    outline: 3px solid var(--light-bronze);
+    outline-offset: 4px;
 }
 
 
 /* =========================================
-   OUR STORY
-   ========================================= */
+   OUR STORY SECTION
+========================================= */
 
 .about-story {
     display: grid;
     grid-template-columns: 1fr 1fr;
-
     align-items: center;
     gap: 65px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 100px 7%;
+}
 
-    padding: 90px 10%;
+.about-story-image {
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 10px 10px 0 var(--green-tea);
 }
 
 .about-story-image img {
     display: block;
-
     width: 100%;
-    max-height: 430px;
-
-    object-fit: contain;
-
-    background-color: #FAEDCD;
-
-    border-radius: 12px;
-    padding: 20px;
-
-    opacity: 0.92;
-
-    box-shadow: 0 12px 30px rgba(46, 42, 37, 0.14);
-
-    transition:
-        transform 0.4s ease,
-        opacity 0.4s ease;
+    height: 420px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
 }
 
 .about-story-image img:hover {
-    transform: scale(1.025);
-    opacity: 1;
+    transform: scale(1.05);
 }
 
 .about-story-content h2 {
-    font-size: clamp(2.3rem, 4vw, 3.5rem);
-    margin: 0 0 22px;
+    color: var(--reddish-brown);
+    font-size: 3rem;
+    margin: 10px 0 25px;
 }
 
 .about-story-content p {
-    color: #6D6558;
->>>>>>> Stashed changes
-    margin-bottom: 16px;
+    margin-bottom: 20px;
+    font-size: 1rem;
+}
+
+.about-story-content .about-button {
+    margin-top: 10px;
 }
 
 
-<<<<<<< Updated upstream
-/* OUR PHILOSOPHY */
-
-.about-philosophy {
-    background-color: var(--about-cream);
-    padding: 80px 30px;
-    text-align: center;
-}
-
-.about-philosophy-heading {
-    max-width: 650px;
-    margin: 0 auto 45px;
-}
-
-.about-philosophy-heading h2,
-.about-food-heading h2 {
-    font-size: 3rem;
-    margin: 12px 0;
-}
-
-.about-values {
-    max-width: 1100px;
-    margin: auto;
-
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 30px;
-}
-
-.about-value-card {
-    background-color: #FFFFFF;
-    padding: 35px 25px;
-    border-radius: 10px;
-    transition: transform 0.3s ease;
-    box-shadow: 0 4px 15px rgba(46, 42, 37, 0.06);
-}
-
-.about-value-card:hover {
-    transform: translateY(-6px);
-}
-
-.about-value-card i {
-    font-size: 32px;
-    color: var(--about-brown);
-    margin-bottom: 15px;
-=======
 /* =========================================
-   OUR VALUES
-   ========================================= */
+   PHILOSOPHY / VALUES SECTION
+========================================= */
 
 .about-philosophy {
-    padding: 85px 9%;
-    background-color: #E9EDC9;
+    background-color: var(--beige);
+    padding: 90px 7%;
+    text-align: center;
 }
 
 .about-section-heading {
-    max-width: 650px;
-
+    max-width: 700px;
+    margin: 0 auto 50px;
     text-align: center;
-
-    margin: 0 auto 45px;
 }
 
 .about-section-heading h2 {
-    font-size: clamp(2.3rem, 4vw, 3.4rem);
-    margin: 0 0 12px;
+    color: var(--reddish-brown);
+    font-size: 3rem;
+    margin: 10px 0 15px;
 }
 
 .about-section-heading > p:last-child {
-    color: #6D6558;
+    color: var(--muted);
 }
 
 .about-values {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
+    gap: 30px;
+    max-width: 1150px;
+    margin: 0 auto;
 }
 
 .about-value-card {
-    padding: 35px 28px;
-
-    background-color: #FEFAE0;
-
-    border: 1px solid rgba(139, 94, 60, 0.18);
-    border-radius: 10px;
-
-    box-shadow: 0 7px 20px rgba(46, 42, 37, 0.07);
-
-    transition:
-        transform 0.3s ease,
-        box-shadow 0.3s ease;
+    background-color: var(--cornsilk);
+    padding: 40px 30px;
+    border-radius: 12px;
+    border: 1px solid var(--papaya-whip);
+    box-shadow: 0 5px 15px rgba(46, 42, 37, 0.07);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .about-value-card:hover {
-    transform: translateY(-7px);
-
-    box-shadow: 0 13px 26px rgba(46, 42, 37, 0.13);
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(46, 42, 37, 0.13);
 }
 
 .about-value-number {
-    color: #A44A3F;
-    font-size: 1rem;
-    letter-spacing: 2px;
->>>>>>> Stashed changes
-}
-
-.about-value-card h3 {
-    font-size: 1.9rem;
-<<<<<<< Updated upstream
-    margin: 10px 0;
-}
-
-
-/* CHEF SECTION */
-
-.about-chef {
-    max-width: 1100px;
-    margin: 65px auto 0;
-
-    display: grid;
-    grid-template-columns: 1.3fr 1fr;
-    align-items: center;
-    gap: 45px;
-    text-align: left;
-}
-
-.about-chef-image img {
-    width: 100%;
-    height: 320px;
-    object-fit: contain;
     display: block;
-    background-color: #FFFFFF;
-    border-radius: 12px;
-}
-
-.about-chef-caption h3 {
+    color: var(--light-bronze);
+    font-family: var(--quesha-font);
     font-size: 2.5rem;
     margin-bottom: 15px;
 }
 
-.about-chef-caption p {
-    max-width: 400px;
-}
-
-
-/* FOOD GALLERY */
-
-.about-food {
-    max-width: 1150px;
-    margin: 85px auto;
-    padding: 0 30px;
-    text-align: center;
-}
-
-.about-food-heading {
-    margin-bottom: 40px;
-}
-
-.about-gallery {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-    align-items: start;
-}
-
-.about-gallery figure {
-    margin: 0;
-    overflow: hidden;
-}
-
-.about-gallery img {
-    width: 100%;
-    height: 230px;
-    object-fit: contain;
-    display: block;
-    border-radius: 10px;
-    background-color: var(--about-cream);
-    transition: transform 0.3s ease;
-}
-
-.about-gallery img:hover {
-    transform: scale(1.03);
-}
-
-.about-gallery figcaption {
-    font-family: var(--quesha-font);
+.about-value-card h3 {
+    color: var(--reddish-brown);
     font-size: 1.8rem;
-    color: var(--about-brown);
-    margin-top: 15px;
-}
-
-/* Larger featured burger image */
-
-.about-gallery .about-gallery-featured {
-    grid-column: span 2;
-}
-
-.about-gallery .about-gallery-featured img {
-    height: 330px;
-}
-
-
-/* CLOSING SECTION */
-
-.about-closing {
-    text-align: center;
-    padding: 75px 25px;
-    background-color: var(--about-beige);
-}
-
-.about-closing h2 {
-    font-size: 3rem;
-    margin: 15px 0;
-}
-
-.about-closing p:not(.about-subtitle) {
-    max-width: 600px;
-    margin: 0 auto 25px;
-}
-
-
-/* RESPONSIVE DESIGN */
-
-@media (max-width: 768px) {
-
-    .about-story {
-        grid-template-columns: 1fr;
-        gap: 30px;
-        margin: 55px auto;
-    }
-
-    .about-story-image img {
-        height: 300px;
-=======
-    margin: 15px 0 12px;
+    margin-bottom: 15px;
 }
 
 .about-value-card p {
-    color: #6D6558;
     font-size: 0.95rem;
+    color: var(--muted);
 }
 
 
 /* =========================================
    FOOD GALLERY
-   ========================================= */
+========================================= */
 
 .about-gallery {
-    padding: 90px 9%;
+    padding: 100px 7%;
+    background-color: var(--cornsilk);
 }
 
 .about-gallery-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 25px;
+    max-width: 1150px;
+    margin: 0 auto;
 }
 
 .about-gallery-item {
     position: relative;
-
-    display: block;
-
-    min-height: 260px;
-
+    margin: 0;
     overflow: hidden;
-
-    border-radius: 10px;
-    background-color: #FAEDCD;
-
-    box-shadow: 0 8px 22px rgba(46, 42, 37, 0.12);
-
-    text-decoration: none;
+    border-radius: 12px;
+    background-color: var(--papaya-whip);
+    box-shadow: 0 6px 18px rgba(46, 42, 37, 0.12);
 }
 
 .about-gallery-item img {
     display: block;
-
     width: 100%;
-    height: 280px;
-
-    object-fit: contain;
-    padding: 15px;
-
-    opacity: 0.88;
-
-    transition:
-        transform 0.4s ease,
-        opacity 0.4s ease;
+    height: 300px;
+    object-fit: cover;
+    opacity: 0.92;
+    transition: transform 0.4s ease, opacity 0.4s ease;
 }
 
 .about-gallery-item:hover img {
@@ -620,270 +281,199 @@
     opacity: 1;
 }
 
-.about-gallery-item span {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-
-    width: 100%;
-
-    padding: 17px 12px;
-
+.about-gallery-item figcaption {
+    padding: 18px;
     text-align: center;
-
-    color: #FEFAE0;
-    background-color: rgba(46, 42, 37, 0.82);
-
-    font-size: 1.05rem;
-
-    transition: background-color 0.3s ease;
-}
-
-.about-gallery-item:hover span {
-    background-color: rgba(164, 74, 63, 0.94);
-}
-
-.about-gallery-item:focus {
-    outline: 3px solid #A44A3F;
-    outline-offset: 4px;
+    color: var(--reddish-brown);
+    font-family: var(--quesha-font);
+    font-size: 1.5rem;
+    font-weight: bold;
 }
 
 
 /* =========================================
-   THE LRC EXPERIENCE
-   ========================================= */
+   DINING EXPERIENCE SECTION
+========================================= */
 
 .about-experience {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr;
-
+    display: flex;
     align-items: center;
-    gap: 45px;
+    justify-content: space-between;
+    gap: 60px;
+    padding: 90px 10%;
+    background-color: var(--papaya-whip);
+}
 
-    padding: 85px 10%;
-
-    background-color: #FAEDCD;
+.about-experience-content {
+    flex: 1;
+    max-width: 650px;
 }
 
 .about-experience-content h2 {
-    font-size: clamp(2.3rem, 4vw, 3.5rem);
-    margin: 0 0 18px;
-}
-
-.about-experience-content p:not(.about-eyebrow) {
-    color: #6D6558;
-    margin-bottom: 25px;
+    color: var(--reddish-brown);
+    font-size: 3rem;
+    margin: 10px 0 20px;
 }
 
 .about-experience-note {
+    flex: 0 1 350px;
     padding: 35px;
-
-    background-color: #CCD5AE;
-
-    border-left: 5px solid #A44A3F;
-    border-radius: 7px;
-
-    box-shadow: 0 8px 20px rgba(46, 42, 37, 0.1);
+    background-color: var(--cornsilk);
+    border-left: 5px solid var(--reddish-brown);
+    border-radius: 8px;
+    box-shadow: 0 6px 18px rgba(46, 42, 37, 0.1);
 }
 
 .about-experience-note h3 {
+    color: var(--reddish-brown);
     font-size: 2rem;
-    margin: 0 0 12px;
+    margin-bottom: 15px;
 }
 
 .about-experience-note p {
-    color: #6D6558;
+    color: var(--muted);
 }
 
 
 /* =========================================
-   CLOSING PROMOTION
-   ========================================= */
+   CALL TO ACTION
+========================================= */
 
 .about-cta {
-    padding: 75px 20px;
-
     text-align: center;
-
-    background-color: #A44A3F;
-    color: #FEFAE0;
+    padding: 90px 25px;
+    background-color: var(--reddish-brown);
+    color: var(--cornsilk);
 }
 
 .about-cta .about-eyebrow {
-    color: #CCD5AE;
+    color: var(--green-tea);
 }
 
 .about-cta h2 {
-    font-size: clamp(2.2rem, 4vw, 3.5rem);
-    margin: 0 0 12px;
-
-    text-shadow: 1px 2px 5px rgba(0, 0, 0, 0.2);
+    font-size: 3.5rem;
+    margin: 10px 0 20px;
 }
 
-.about-cta p:not(.about-eyebrow) {
-    margin-bottom: 25px;
+.about-cta p {
+    margin-bottom: 30px;
 }
 
 .about-button-light {
-    background-color: #FEFAE0;
-    color: #A44A3F;
-    border-color: #FEFAE0;
+    background-color: var(--cornsilk);
+    color: var(--reddish-brown);
+    border-color: var(--cornsilk);
 }
 
 .about-button-light:hover {
-    background-color: #CCD5AE;
-    border-color: #CCD5AE;
-    color: #2E2A25;
+    background-color: var(--green-tea);
+    border-color: var(--green-tea);
+    color: var(--color-text);
 }
 
 
 /* =========================================
-   LAST UPDATED DATE
-   ========================================= */
+   LAST UPDATED
+========================================= */
 
 .about-updated {
     text-align: center;
-
-    padding: 15px;
+    padding: 20px;
     margin: 0;
-
-    color: #6D6558;
-    background-color: #FEFAE0;
-
-    font-size: 0.8rem;
+    background-color: var(--cornsilk);
+    color: var(--muted);
+    font-size: 0.85rem;
 }
 
 
 /* =========================================
-   TABLET RESPONSIVENESS
-   ========================================= */
+   RESPONSIVE DESIGN
+========================================= */
 
-@media (max-width: 850px) {
+@media screen and (max-width: 850px) {
 
-    .about-story,
-    .about-experience {
+    .about-story {
         grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 70px 7%;
+    }
+
+    .about-story-image img {
+        height: 350px;
+    }
+
+    .about-values {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-experience {
+        flex-direction: column;
+        align-items: stretch;
         gap: 35px;
-        padding: 65px 7%;
->>>>>>> Stashed changes
+    }
+
+    .about-experience-note {
+        flex-basis: auto;
+    }
+
+}
+
+
+@media screen and (max-width: 600px) {
+
+    .about-hero {
+        min-height: 500px;
+    }
+
+    .about-hero-content {
+        padding: 45px 20px;
+    }
+
+    .about-hero-content h1 {
+        font-size: 2.7rem;
+    }
+
+    .about-hero-content p {
+        font-size: 1rem;
+    }
+
+    .about-story {
+        padding: 60px 6%;
+    }
+
+    .about-story-content h2,
+    .about-section-heading h2,
+    .about-experience-content h2 {
+        font-size: 2.4rem;
     }
 
     .about-values {
         grid-template-columns: 1fr;
     }
 
-<<<<<<< Updated upstream
-    .about-chef {
-        grid-template-columns: 1fr;
-        gap: 25px;
-    }
-
-    .about-chef-caption {
-        text-align: center;
-    }
-
-    .about-gallery {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .about-gallery .about-gallery-featured {
-        grid-column: span 2;
-    }
-
-    .about-gallery .about-gallery-featured img {
-        height: 280px;
-    }
-
     .about-philosophy,
-    .about-closing {
-        padding: 55px 20px;
-    }
-}
-
-@media (max-width: 480px) {
-
     .about-gallery {
-        grid-template-columns: 1fr;
-    }
-
-    .about-gallery .about-gallery-featured {
-        grid-column: span 1;
-    }
-
-    .about-gallery img,
-    .about-gallery .about-gallery-featured img {
-        height: auto;
-        max-height: 300px;
-    }
-
-    .about-hero {
-        min-height: 380px;
-        padding: 60px 20px;
-    }
-
-    .about-story-content h2,
-    .about-philosophy-heading h2,
-    .about-food-heading h2,
-    .about-closing h2 {
-        font-size: 2.4rem;
-    }
-}
-
-=======
-    .about-gallery-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .about-hero {
-        min-height: 420px;
-        padding: 65px 7%;
-    }
-}
-
-
-/* =========================================
-   MOBILE RESPONSIVENESS
-   ========================================= */
-
-@media (max-width: 550px) {
-
-    .about-hero {
-        min-height: 390px;
-        padding: 50px 7%;
-    }
-
-    .about-hero h1 {
-        font-size: 2.8rem;
-    }
-
-    .about-story,
-    .about-gallery,
-    .about-philosophy {
-        padding: 55px 6%;
+        padding: 65px 6%;
     }
 
     .about-gallery-grid {
         grid-template-columns: 1fr;
-    }
-
-    .about-gallery-item {
-        min-height: 230px;
     }
 
     .about-gallery-item img {
-        height: 250px;
+        height: 260px;
     }
 
     .about-experience {
-        padding: 55px 6%;
-    }
-
-    .about-experience-note {
-        padding: 25px;
+        padding: 65px 7%;
     }
 
     .about-cta {
-        padding: 55px 20px;
+        padding: 65px 20px;
     }
+
+    .about-cta h2 {
+        font-size: 2.6rem;
+    }
+
 }
->>>>>>> Stashed changes
