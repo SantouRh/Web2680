@@ -1,35 +1,38 @@
 document.addEventListener("DOMContentLoaded", () => {
-    const form = document.querySelector("form");
+    const form = document.getElementById("contactForm");
+    const errors = document.getElementById("errors");
 
     form.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        let errorMessage = "";
+
         const name = document.getElementById("name").value.trim();
         const email = document.getElementById("email").value.trim();
         const message = document.getElementById("message").value.trim();
 
         if (name === "") {
-            alert("Please enter your name.");
-            event.preventDefault();
-            return;
+            errorMessage += "Please enter your name.<br>";
         }
 
         if (email === "") {
-            alert("Please enter your email.");
-            event.preventDefault();
-            return;
-        }
-
-        if (!email.includes("@")) {
-            alert("Please enter a valid email address.");
-            event.preventDefault();
-            return;
+            errorMessage += "Please enter your email.<br>";
+        } else if (!email.includes("@")) {
+            errorMessage += "Please enter a valid email address.<br>";
         }
 
         if (message === "") {
-            alert("Please enter a message.");
-            event.preventDefault();
-            return;
+            errorMessage += "Please enter a message.<br>";
         }
 
-        alert("Message submitted successfully!");
+        if (errorMessage !== "") {
+            errors.innerHTML = errorMessage;
+            errors.style.color = "red";
+        } else {
+            errors.innerHTML = "Message submitted successfully!";
+            errors.style.color = "green";
+
+            form.reset();
+        }
     });
 });
