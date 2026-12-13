@@ -22,9 +22,9 @@
        PHOTOS
        ===================================== */
     const PHOTOS = {
-        starter:  'assets/img/home/starter.jpeg',
-        main:     'assets/img/home/main.jpeg',
-        dessert:  'assets/img/home/dessert.jpeg',
+        starter:  'assets/img/burgers/119203-hamburger.png',
+        main:     'assets/img/pasta/shrimpPasta.webp',
+        dessert:  'assets/img/desserts/cake.png',
         welcome1: 'assets/img/home/resto1.jpeg',
         welcome2: 'assets/img/home/chef1.jpeg',
         welcome3: 'assets/img/home/fromage.jpeg'
@@ -208,7 +208,7 @@
         '</article>';
     }
 
-    // The track is added twice so the scrolling loop never shows a gap
+    // The track added twice so the scrolling loop never shows a gap
     function fillLane(lane, reviews, seconds) {
         const cards = reviews.map(reviewCard).join('');
 

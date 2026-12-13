@@ -506,3 +506,10 @@
 @keyframes fadeUp {
     to { opacity: 1; transform: none; }
 }
+
+
+/* reservation location */
+.reservation .field input[type="text"][readonly] {
+    background: var(--soft);
+    cursor: default;
+}

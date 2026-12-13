@@ -2,13 +2,13 @@
 (function () {
 
     /* =====================================
-       BUSINESS RULES - change the hours here
+       BUSINESS RULES
        ===================================== */
-    const CLOSED_DAY = 1;                   // 0 = Sunday, 1 = Monday, ... 6 = Saturday
+    const CLOSED_DAY = 1;                   
     const OPEN_HOUR = 11;                   // opens at 11:00 AM
     const CLOSE_HOUR = 22;                  // closes at 10:00 PM
     const LAST_BOOKING_BEFORE_CLOSE = 1;    // no bookings in the last hour
-    const SLOT_MINUTES = 30;                // one time slot every 30 minutes
+    const SLOT_MINUTES = 30;                // time slot every 30 minutes
 
     const OPEN_MINUTES = OPEN_HOUR * 60;
     const CLOSE_MINUTES = CLOSE_HOUR * 60;
@@ -30,7 +30,6 @@
 
     // Every field that gets a red / green state
     const fields = {
-        location: { root: $('[data-field="location"]'), control: $('#location'), validate: validateLocation },
         date:     { root: $('[data-field="date"]'),     control: dateInput,       validate: validateDate },
         party:    { root: $('[data-field="party"]'),    control: null,            validate: validateParty },
         time:     { root: $('[data-field="time"]'),     control: null,            validate: validateTime },
@@ -59,7 +58,7 @@
         return today;
     }
 
-    // "2026-11-14" in the visitor's own time zone (toISOString would use UTC)
+    // "2026-11-14" in the visitor's own time zon
     function toDateValue(date) {
         const month = String(date.getMonth() + 1).padStart(2, '0');
         const day = String(date.getDate()).padStart(2, '0');
@@ -94,7 +93,7 @@
         return date.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
     }
 
-    // Can a table be booked on this date at this time of day?
+    // check booking date and time
     function isSlotAvailable(date, minutes) {
         if (!date) return false;
         if (date < startOfToday()) return false;
@@ -129,7 +128,6 @@
 
     /* =====================================
        VALIDATION RULES
-       Each rule returns { valid, message }
        ===================================== */
     function ok(message) {
         return { valid: true, message: message };
@@ -137,11 +135,6 @@
 
     function fail(message) {
         return { valid: false, message: message };
-    }
-
-    function validateLocation() {
-        if (!$('#location').value) return fail('Please choose a location.');
-        return ok('Great choice.');
     }
 
     function validateDate() {
@@ -304,7 +297,7 @@
         const time = $('input[name="time"]:checked');
         const party = $('input[name="party"]:checked');
 
-        $('#summaryLocation').textContent = location.value ? location.options[location.selectedIndex].text : '—';
+        $('#summaryLocation').textContent = location.value;
         $('#summaryDate').textContent = date ? formatShortDate(date) : '—';
         $('#summaryTime').textContent = time ? formatTime(Number(time.dataset.minutes)) : '—';
         $('#summaryGuests').textContent = party ? party.value : '—';
@@ -316,9 +309,9 @@
 
 
     /* =====================================
-       LIVE VALIDATION (as the visitor types or leaves a field)
+       LIVE VALIDATION
        ===================================== */
-    ['location', 'fullName', 'email', 'phone'].forEach(function (name) {
+    ['fullName', 'email', 'phone'].forEach(function (name) {
         const control = fields[name].control;
 
         control.addEventListener('input', function () { checkField(name); });
@@ -382,7 +375,7 @@
         $('#confirmationDetails').textContent =
             formatShortDate(selectedDate()) + ' at ' + formatTime(time) + ' · ' +
             party + (party === '1' ? ' guest' : ' guests') + ' · ' +
-            location.options[location.selectedIndex].text;
+            location.value;
 
         dialog.showModal();
     }

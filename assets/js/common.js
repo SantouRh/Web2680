@@ -15,8 +15,6 @@
         }
     }
 
-    document.querySelectorAll('[data-include]').forEach(loadPartial);
-
     // Mobile menu button.
     document.addEventListener('click', function (e) {
         const burger = e.target.closest('.burger');

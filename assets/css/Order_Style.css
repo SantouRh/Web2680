@@ -351,7 +351,7 @@
 
 .cart-container {
     position: sticky;
-    top: 20px;
+    top: 100px;
     padding: 25px;
     background-color: var(--beige);
     border-radius: 10px;

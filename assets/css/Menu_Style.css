@@ -5,13 +5,12 @@
 body {
     font-family: var(--playfair-font);
     margin: 0;
-    padding: 20px;
 
     background-color: var(--cornsilk);
     color: var(--ink);
 }
 
-header h1 {
+body > header h1 {
     text-align: center;
     font-size: 3rem;
     margin-bottom: 30px;
@@ -183,11 +182,7 @@ main {
 }
 
 @media (max-width: 600px) {
-    body {
-        padding: 10px;
-    }
-
-    header h1 {
+    body > header h1 {
         font-size: 2rem;
     }
 

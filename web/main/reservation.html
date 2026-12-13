@@ -38,14 +38,7 @@
                 <div class="form_row">
                     <div class="field" data-field="location">
                         <label for="location">Location</label>
-                        <select id="location" name="location" required aria-describedby="location-message">
-                            <option value="">Choose a location</option>
-                            <option value="downtown">Downtown</option>
-                            <option value="riverside">Riverside</option>
-                        </select>
-                        <p class="field_message" id="location-message" aria-live="polite" hidden>
-                            <i class="fa-solid" aria-hidden="true"></i><span></span>
-                        </p>
+                        <input id="location" name="location" type="text" value="805 Tru Way, Kamloops" readonly>
                     </div>
 
                     <div class="field" data-field="date">
@@ -74,7 +67,7 @@
                     </p>
                 </fieldset>
 
-                <!-- Time (the slots are built by reservation.js) -->
+                <!-- Time by reservation.js -->
                 <fieldset class="field" data-field="time">
                     <legend>Time</legend>
                     <p class="hours_note">

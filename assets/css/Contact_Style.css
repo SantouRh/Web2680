@@ -1,41 +1,32 @@
 * {
-    font-family: var(--playfair-font);
     box-sizing: border-box;
 }
 
 body {
     margin: 0;
-    padding: 20px;
     background-color: var(--cornsilk);
     color: var(--color-text);
 }
 
-header {
+body > header {
     text-align: center;
     margin-bottom: 40px;
+    padding: 0 20px;
 }
 
-h3 {
+.main h3 {
     text-align: center;
     margin-bottom: 20px;
     color: var(--reddish-brown);
-}
-
-nav ul,
-footer ul {
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-    list-style: none;
-    padding: 0;
 }
 
 .main {
     display: flex;
     flex-direction: column;
     gap: 30px;
-    max-width: 900px;
-    margin: 0 auto;
+    max-width: 940px;
+    margin: 0 auto 40px;
+    padding: 0 20px;
 }
 
 .location,
@@ -73,8 +64,8 @@ footer ul {
     gap: 15px;
 }
 
-input,
-textarea {
+.main input,
+.main textarea {
     width: 100%;
     padding: 12px;
     border: 2px solid var(--light-bronze);
@@ -85,36 +76,30 @@ textarea {
     resize: none;
 }
 
-input:focus,
-textarea:focus {
+.main input:focus,
+.main textarea:focus {
     outline: none;
     border-color: var(--tangerine);
 }
 
-textarea {
+.main textarea {
     min-height: 150px;
 }
 
-button {
+.main button {
     padding: 12px 20px;
     border: none;
     border-radius: 50px;
     background-color: var(--light-brown);
     color: var(--light-yellow);
     font-weight: 600;
+    font-family: inherit;
     cursor: pointer;
     transition: 0.3s ease;
 }
 
-button:hover {
+.main button:hover {
     background-color: var(--reddish-brown);
-}
-
-footer {
-    text-align: center;
-    margin-top: 40px;
-    padding-top: 20px;
-    border-top: 2px solid var(--light-bronze);
 }
 
 #errors {
@@ -123,42 +108,21 @@ footer {
     margin: 10px 0;
 }
 
-input,
-textarea {
-    width: 100%;
-    padding: 12px;
-    border: 2px solid var(--light-bronze);
-    border-radius: 10px;
-    background-color: var(--cornsilk);
-    color: var(--color-text);
-    font: inherit;
-    resize: none;
-}
-
-input:focus,
-textarea:focus {
-    outline: none;
-    border-color: var(--tangerine);
-}
-
-input:focus:invalid,
-textarea:focus:invalid {
+.main input:focus:invalid,
+.main textarea:focus:invalid {
     border-color: var(--reddish-brown);
     background-color: #fff5f5;
 }
 
-input:focus:valid,
-textarea:focus:valid {
+.main input:focus:valid,
+.main textarea:focus:valid {
     border-color: var(--green-tea);
     background-color: #f6fff0;
 }
 
 @media (max-width: 600px) {
-    body {
-        padding: 10px;
-    }
-
     .main {
+        padding: 0 10px;
         gap: 20px;
     }
 
@@ -172,13 +136,7 @@ textarea:focus:valid {
         height: 250px;
     }
 
-    nav ul,
-    footer ul {
-        flex-wrap: wrap;
-        gap: 10px;
-    }
-
-    button {
+    .main button {
         width: 100%;
     }
 }
